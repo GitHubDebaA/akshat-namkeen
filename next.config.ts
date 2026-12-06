@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
 	turbopack: {
 		root: process.cwd(),
 	},
+	outputFileTracingIncludes: {
+		"/admin": ["./components/admin/views/content/*.html"],
+		"/admin/**/*": ["./components/admin/views/content/*.html"],
+	},
 	images: {
 		remotePatterns: [
 			{ protocol: 'https', hostname: '0znsc5k7w8.ufs.sh' },

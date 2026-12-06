@@ -52,7 +52,28 @@ export const authOptions: NextAuthOptions = {
         strategy: "jwt",
     },
     callbacks: {
-        async signIn() {
+        async signIn({ user }) {
+            if (!user.id) return true;
+
+            try {
+                const account = await prisma.user.findUnique({
+                    where: { id: user.id },
+                    select: { id: true, role: true },
+                });
+                if (account?.role === "CUSTOMER") {
+                    await prisma.customerActivityEvent.create({
+                        data: {
+                            eventType: "LOGIN",
+                            userId: account.id,
+                            path: "/account/login",
+                            target: "Successful sign-in",
+                        },
+                    });
+                }
+            } catch {
+                console.error("Unable to record customer sign-in activity.");
+            }
+
             return true;
         },
 
@@ -65,7 +86,13 @@ export const authOptions: NextAuthOptions = {
 
         async session({ session, token }) {
             if (session.user) {
-                session.user.id = token.id as string;
+                const userId = token.id as string;
+                session.user.id = userId;
+                const user = await prisma.user.findUnique({
+                    where: { id: userId },
+                    select: { role: true },
+                });
+                session.user.role = user?.role ?? "CUSTOMER";
             }
             return session;
         }

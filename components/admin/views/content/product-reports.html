@@ -1,0 +1,68 @@
+<div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Product Master Report</h2>
+                        <p class="text-sm text-slate-500 mt-1">Complete catalog database including pricing, inventory, and compliance metrics.</p>
+                    </div>
+                    <button class="bg-emerald-600 text-white px-4 py-2 rounded font-bold text-sm shadow hover:bg-emerald-700 transition flex items-center">
+                        <i class="fas fa-file-excel mr-2"></i> Export to Excel
+                    </button>
+                </div>
+                
+                <div class="bg-white border border-slate-200 rounded-xl overflow-x-auto shadow-sm pb-4">
+                    <!-- Filters -->
+                    <div class="p-4 border-b border-slate-100 flex gap-4">
+                        <input type="text" placeholder="Search by SKU, Title, or Brand..." class="border border-slate-200 p-2 rounded text-sm w-80 focus:outline-none focus:border-indigo-500">
+                        <select class="border border-slate-200 p-2 rounded text-sm bg-slate-50 focus:outline-none focus:border-indigo-500">
+                            <option>All Categories</option>
+                            <option>Electronics</option>
+                            <option>Fashion</option>
+                            <option>Home & Beauty</option>
+                        </select>
+                        <select class="border border-slate-200 p-2 rounded text-sm bg-slate-50 focus:outline-none focus:border-indigo-500">
+                            <option>All Statuses</option>
+                            <option>Active</option>
+                            <option>Draft</option>
+                            <option>Out of Stock</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Master Table -->
+                    <table class="w-full text-left text-xs whitespace-nowrap">
+                        <thead class="text-slate-600">
+                            <!-- Header Grouping -->
+                            <tr>
+                                <th class="p-2 border-b border-r border-slate-200 bg-slate-100 text-center uppercase tracking-wider text-[10px] font-bold" colspan="5">Identity & Classification</th>
+                                <th class="p-2 border-b border-r border-slate-200 bg-emerald-50 text-emerald-800 text-center uppercase tracking-wider text-[10px] font-bold" colspan="3">Pricing Metrics</th>
+                                <th class="p-2 border-b border-r border-slate-200 bg-amber-50 text-amber-800 text-center uppercase tracking-wider text-[10px] font-bold" colspan="3">Inventory & Specs</th>
+                                <th class="p-2 border-b border-slate-200 bg-indigo-50 text-indigo-800 text-center uppercase tracking-wider text-[10px] font-bold" colspan="3">Compliance & Status</th>
+                            </tr>
+                            <!-- Specific Columns -->
+                            <tr class="bg-slate-50 border-b border-slate-200">
+                                <!-- Identity -->
+                                <th class="p-3 border-r border-slate-100 font-bold">SKU</th>
+                                <th class="p-3 border-r border-slate-100 font-bold">Product Title</th>
+                                <th class="p-3 border-r border-slate-100 font-bold">Brand</th>
+                                <th class="p-3 border-r border-slate-200 font-bold">Category</th>
+                                <th class="p-3 border-r border-slate-200 font-bold">Key Features (Bullets)</th>
+                                
+                                <!-- Pricing -->
+                                <th class="p-3 border-r border-emerald-100 font-bold text-right">Selling Price</th>
+                                <th class="p-3 border-r border-emerald-100 font-bold text-right">MRP</th>
+                                <th class="p-3 border-r border-slate-200 font-bold text-right">Discount</th>
+                                
+                                <!-- Inventory & Specs -->
+                                <th class="p-3 border-r border-amber-100 font-bold text-right">Stock Qty</th>
+                                <th class="p-3 border-r border-amber-100 font-bold text-center">Dimensions (LxWxH)</th>
+                                <th class="p-3 border-r border-slate-200 font-bold text-right">Weight</th>
+
+                                <!-- Compliance & Status -->
+                                <th class="p-3 border-r border-indigo-100 font-bold">HSN Code</th>
+                                <th class="p-3 border-r border-indigo-100 font-bold">Manufacturer</th>
+                                <th class="p-3 font-bold text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-table-body" class="divide-y divide-slate-100">
+                            <!-- Rows injected automatically by JavaScript Database -->
+                        </tbody>
+                    </table>
+                </div>

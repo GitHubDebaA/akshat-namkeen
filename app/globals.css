@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "leaflet/dist/leaflet.css";
+@source "../components/admin/views/content";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -210,3 +212,13 @@
 	color: white !important;
 	border: 1px solid #374151 !important;
 }
+
+
+/* Admin tables: compact, single-line rows with readable overflow hints. */
+[data-admin-content] table { table-layout: fixed; }
+[data-admin-content] table th,
+[data-admin-content] table td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+[data-admin-content] table tbody td { padding-block: .625rem; }
+[data-admin-content] table td p,
+[data-admin-content] table td span,
+[data-admin-content] table td a { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

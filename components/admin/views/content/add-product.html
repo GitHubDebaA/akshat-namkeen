@@ -1,0 +1,246 @@
+<div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Add New Product</h2>
+                        <p class="text-sm text-slate-500 mt-1">Fill in the comprehensive details to list a new product on the storefront.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-200 transition"><i class="fas fa-file-import mr-2"></i>Bulk Import</button>
+                        <button class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-50 transition">Discard</button>
+                        <button class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-bold shadow-sm hover:bg-indigo-100 transition">Save Draft</button>
+                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold shadow-sm hover:bg-indigo-700 transition"><i class="fas fa-check mr-2"></i>Publish Product</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-6">
+                        
+                        <!-- Basic Information -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Basic Information</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Product Title <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="new-prod-title" placeholder="e.g. Wireless Noise-Cancelling Headphones" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-sm">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Brand Name <span class="text-rose-500">*</span></label>
+                                        <input type="text" id="new-prod-brand" placeholder="e.g. Sony, Nike, Generic" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Category <span class="text-rose-500">*</span></label>
+                                        <select id="new-prod-cat" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none shadow-sm bg-white">
+                                            <option>Electronics</option>
+                                            <option>Fashion</option>
+                                            <option>Home</option>
+                                            <option>Sports</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Product Description <span class="text-rose-500">*</span></label>
+                                    <textarea rows="4" placeholder="Enter a detailed description of the product..." class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-sm"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Key Features (Bullet Points) -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Key Features (Highlights)</h3>
+                            <p class="text-xs text-slate-500 mb-4">These appear as bullet points next to the product image on the storefront.</p>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 text-sm font-bold w-6">1.</span>
+                                    <input type="text" placeholder="Key feature or benefit 1" class="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-sm">
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 text-sm font-bold w-6">2.</span>
+                                    <input type="text" placeholder="Key feature or benefit 2" class="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-sm">
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 text-sm font-bold w-6">3.</span>
+                                    <input type="text" placeholder="Key feature or benefit 3" class="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-sm">
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 text-sm font-bold w-6">4.</span>
+                                    <input type="text" placeholder="Key feature or benefit 4" class="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-sm">
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-400 text-sm font-bold w-6">5.</span>
+                                    <input type="text" placeholder="Key feature or benefit 5" class="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Attributes & Variations -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Attributes & Variations</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Colour</label>
+                                    <input type="text" placeholder="e.g. Matte Black" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none shadow-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Material</label>
+                                    <input type="text" placeholder="e.g. Cotton, Aluminum" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none shadow-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Size</label>
+                                    <input type="text" placeholder="e.g. XL, 10, One Size" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none shadow-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Variation (Family)</label>
+                                    <input type="text" placeholder="e.g. 128GB, 256GB" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none shadow-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Item Form</label>
+                                    <input type="text" placeholder="e.g. Liquid, Powder, Solid" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none shadow-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Flavour</label>
+                                    <input type="text" placeholder="e.g. Vanilla (Leave blank if N/A)" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none shadow-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Physical Dimensions & Weight -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Shipping & Dimensions</h3>
+                            <div class="space-y-6">
+                                <!-- Item Dimensions -->
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">Item/Product Dimension (in CM)</label>
+                                    <div class="grid grid-cols-3 gap-4">
+                                        <div class="relative">
+                                            <input type="number" placeholder="Length" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm pl-8">
+                                            <span class="absolute left-3 top-2 text-slate-400 text-sm font-bold">L</span>
+                                        </div>
+                                        <div class="relative">
+                                            <input type="number" placeholder="Width" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm pl-8">
+                                            <span class="absolute left-3 top-2 text-slate-400 text-sm font-bold">W</span>
+                                        </div>
+                                        <div class="relative">
+                                            <input type="number" placeholder="Height" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm pl-8">
+                                            <span class="absolute left-3 top-2 text-slate-400 text-sm font-bold">H</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Package Dimensions -->
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">Package Dimension (in CM)</label>
+                                    <div class="grid grid-cols-3 gap-4">
+                                        <div class="relative">
+                                            <input type="number" placeholder="Length" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm pl-8">
+                                            <span class="absolute left-3 top-2 text-slate-400 text-sm font-bold">L</span>
+                                        </div>
+                                        <div class="relative">
+                                            <input type="number" placeholder="Width" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm pl-8">
+                                            <span class="absolute left-3 top-2 text-slate-400 text-sm font-bold">W</span>
+                                        </div>
+                                        <div class="relative">
+                                            <input type="number" placeholder="Height" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm pl-8">
+                                            <span class="absolute left-3 top-2 text-slate-400 text-sm font-bold">H</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Weight -->
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Product Weight (in KG)</label>
+                                    <div class="relative w-1/3 min-w-[150px]">
+                                        <input type="number" step="0.01" placeholder="0.00" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm pr-10">
+                                        <span class="absolute right-3 top-2 text-slate-400 text-sm font-bold">KG</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="space-y-6">
+                        
+                        <!-- Media / Images -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Product Images</h3>
+                            <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:bg-slate-50 transition cursor-pointer">
+                                <div class="w-12 h-12 bg-indigo-50 text-indigo-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-image text-xl"></i>
+                                </div>
+                                <p class="text-sm font-bold text-slate-700">Drop your images here, or <span class="text-indigo-600">click to browse</span></p>
+                                <p class="text-xs text-slate-500 mt-2">1200 x 1200px recommended. Up to 5MB each.</p>
+                            </div>
+                        </div>
+
+                        <!-- Product Video -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Product Video</h3>
+                            <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:bg-slate-50 transition cursor-pointer">
+                                <div class="w-12 h-12 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-video text-xl"></i>
+                                </div>
+                                <p class="text-sm font-bold text-slate-700">Drop your video here, or <span class="text-indigo-600">click to browse</span></p>
+                                <p class="text-xs text-slate-500 mt-2">MP4 or WebM format. Max size: 50MB. Max duration: 60s.</p>
+                            </div>
+                        </div>
+
+                        <!-- Pricing & Inventory -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Pricing & Inventory</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">List Price (Selling) <span class="text-rose-500">*</span></label>
+                                        <div class="relative">
+                                            <span class="absolute left-3 top-2 text-slate-500 font-bold">$</span>
+                                            <input type="number" id="new-prod-price" step="0.01" placeholder="0.00" class="w-full rounded-md border border-slate-300 pl-8 pr-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">MRP</label>
+                                        <div class="relative">
+                                            <span class="absolute left-3 top-2 text-slate-500 font-bold">$</span>
+                                            <input type="number" id="new-prod-mrp" step="0.01" placeholder="0.00" class="w-full rounded-md border border-slate-300 pl-8 pr-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm line-through text-slate-500">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 pt-2">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">Quantity <span class="text-rose-500">*</span></label>
+                                        <input type="number" id="new-prod-qty" placeholder="0" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">SKU <span class="text-rose-500">*</span></label>
+                                        <input type="text" id="new-prod-sku" placeholder="Stock Keeping Unit" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm uppercase">
+                                    </div>
+                                </div>
+                                <div class="pt-2">
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">HSN Code</label>
+                                    <input type="text" placeholder="Harmonized System Nomenclature" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm">
+                                    <p class="text-[10px] text-slate-500 mt-1">Required for accurate tax/GST calculation.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Compliance & Manufacturing -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Compliance</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Manufacturer Name</label>
+                                    <input type="text" placeholder="Name of manufacturer" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Packer Name</label>
+                                    <input type="text" placeholder="Name of packer/importer" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">Shelf Life <span class="text-slate-400 font-normal text-xs">(If applicable)</span></label>
+                                    <input type="text" placeholder="e.g. 12 Months, 2 Years" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 outline-none shadow-sm">
+                                    <p class="text-[10px] text-slate-500 mt-1">Required for food items, cosmetics, or perishables.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>

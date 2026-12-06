@@ -1,0 +1,277 @@
+<!-- Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">All Orders</h2>
+                        <p class="text-sm text-slate-500 mt-1">Manage, view, and process all customer orders across your store.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-50 transition"><i class="fas fa-print mr-2"></i> Print Packing Slips</button>
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-indigo-700 transition"><i class="fas fa-download mr-2"></i> Export Orders</button>
+                    </div>
+                </div>
+
+                <!-- Order KPIs -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-blue-500">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Total Orders</p>
+                            <h3 class="text-2xl font-black text-slate-800">12,482</h3>
+                            <p class="text-[10px] text-slate-500 font-bold mt-1">Lifetime volume</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-500"><i class="fas fa-shopping-cart"></i></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-amber-500 relative overflow-hidden">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Pending Orders</p>
+                            <h3 class="text-2xl font-black text-slate-800">142</h3>
+                            <p class="text-[10px] text-amber-600 font-bold mt-1">Awaiting fulfillment</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 mr-2"><i class="fas fa-clock"></i></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-rose-500 relative overflow-hidden">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Cancelled</p>
+                            <h3 class="text-2xl font-black text-slate-800">38</h3>
+                            <p class="text-[10px] text-rose-500 font-bold mt-1">This month</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 mr-2"><i class="fas fa-ban"></i></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between border-l-4 border-l-emerald-500">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Delivered</p>
+                            <h3 class="text-2xl font-black text-slate-800">8,924</h3>
+                            <p class="text-[10px] text-emerald-500 font-bold mt-1">Successfully fulfilled</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-500"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                </div>
+
+                <!-- Order List & Tabs -->
+                <div class="bg-white border border-slate-200 rounded-xl flex flex-col shadow-sm overflow-hidden">
+                    
+                    <!-- Tabs -->
+                    <div class="flex border-b border-slate-200 bg-slate-50/50 px-4">
+                        <button class="px-6 py-3 text-sm font-bold text-indigo-600 border-b-2 border-indigo-600">All Orders</button>
+                        <button class="px-6 py-3 text-sm font-bold text-slate-500 hover:text-slate-800 border-b-2 border-transparent">Pending <span class="bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full text-[10px] ml-1">142</span></button>
+                        <button class="px-6 py-3 text-sm font-bold text-slate-500 hover:text-slate-800 border-b-2 border-transparent">Processing</button>
+                        <button class="px-6 py-3 text-sm font-bold text-slate-500 hover:text-slate-800 border-b-2 border-transparent">Delivered</button>
+                        <button class="px-6 py-3 text-sm font-bold text-slate-500 hover:text-slate-800 border-b-2 border-transparent">Cancelled <span class="bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded-full text-[10px] ml-1">38</span></button>
+                    </div>
+
+                    <!-- Search & Filters -->
+                    <div class="p-4 border-b border-slate-200 flex flex-wrap gap-4 items-center bg-white">
+                        <div class="relative flex-1 min-w-[250px]">
+                            <i class="fas fa-search absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+                            <input type="text" placeholder="Search Order ID, Customer, or Product..." class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500 shadow-sm">
+                        </div>
+                        <select class="border border-slate-300 rounded-lg px-4 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 bg-white">
+                            <option>Date: Last 30 Days</option>
+                            <option>Date: Last 7 Days</option>
+                            <option>Date: Today</option>
+                        </select>
+                        <select class="border border-slate-300 rounded-lg px-4 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 bg-white">
+                            <option>Payment: All</option>
+                            <option>Payment: Paid</option>
+                            <option>Payment: Pending</option>
+                            <option>Payment: Refunded</option>
+                        </select>
+                        <button class="bg-slate-100 border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-200 transition"><i class="fas fa-filter mr-2"></i> More Filters</button>
+                    </div>
+
+                    <!-- Data Grid -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                                <tr>
+                                    <th class="p-4 font-bold">
+                                        <input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                    </th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider">Order</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider">Date</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider">Customer</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider">Items Summary</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider text-right">Total</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider text-center">Payment & Mode</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider text-center">Fulfillment</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                
+                                <!-- Pending Order -->
+                                <tr class="hover:bg-amber-50/30 transition-colors">
+                                    <td class="p-4"><input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"></td>
+                                    <td class="p-4">
+                                        <span class="font-black text-indigo-600 hover:underline cursor-pointer">#ORD-10992</span>
+                                    </td>
+                                    <td class="p-4 text-xs text-slate-600">Oct 4, 2026<br><span class="text-[10px] text-slate-400">10:14 AM</span></td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-slate-800 text-sm">Alexander Wright</p>
+                                        <p class="text-[10px] text-slate-500">alex.w@email.com</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="flex -space-x-2">
+                                                <img class="w-6 h-6 rounded border-2 border-white bg-slate-100" src="https://placehold.co/24x24/4f46e5/ffffff?text=WE" alt="Item">
+                                            </div>
+                                            <p class="text-xs text-slate-600 font-medium">Wireless Earbuds <span class="text-slate-400 font-normal">and 2 more</span></p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-right font-black text-slate-800">$189.90</td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-clock mr-1"></i> Pending</span>
+                                        <div class="text-[10px] text-slate-500 font-medium mt-1.5 flex items-center justify-center gap-1"><i class="fab fa-cc-visa text-indigo-600"></i> **** 4242</div>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-amber-100 text-amber-700 border border-amber-200 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-box mr-1"></i> Unfulfilled</span>
+                                    </td>
+                                    <td class="p-4 text-right">
+                                        <button class="bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded text-xs font-bold shadow-sm hover:bg-slate-50 transition">Review</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Cancelled Order -->
+                                <tr class="hover:bg-rose-50/30 transition-colors opacity-80">
+                                    <td class="p-4"><input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"></td>
+                                    <td class="p-4">
+                                        <span class="font-black text-indigo-600 hover:underline cursor-pointer">#ORD-10988</span>
+                                    </td>
+                                    <td class="p-4 text-xs text-slate-600">Oct 3, 2026<br><span class="text-[10px] text-slate-400">04:30 PM</span></td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-slate-800 text-sm">Samantha Miller</p>
+                                        <p class="text-[10px] text-slate-500">sam.miller@email.com</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="flex -space-x-2">
+                                                <img class="w-6 h-6 rounded border-2 border-white bg-slate-100" src="https://placehold.co/24x24/f59e0b/ffffff?text=SW" alt="Item">
+                                            </div>
+                                            <p class="text-xs text-slate-600 font-medium line-through">Smart Fitness Watch</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-right font-black text-slate-800">$75.00</td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-undo mr-1"></i> Refunded</span>
+                                        <div class="text-[10px] text-slate-500 font-medium mt-1.5 flex items-center justify-center gap-1"><i class="fab fa-paypal text-blue-500"></i> PayPal</div>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-rose-100 text-rose-700 border border-rose-200 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-ban mr-1"></i> Cancelled</span>
+                                    </td>
+                                    <td class="p-4 text-right">
+                                        <button class="bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded text-xs font-bold shadow-sm hover:bg-slate-50 transition">Details</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Cancelled Order (Fraud) -->
+                                <tr class="hover:bg-rose-50/30 transition-colors opacity-80">
+                                    <td class="p-4"><input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"></td>
+                                    <td class="p-4">
+                                        <span class="font-black text-indigo-600 hover:underline cursor-pointer flex items-center gap-1">#ORD-10985 <i class="fas fa-exclamation-triangle text-rose-500 text-[10px]" title="Flagged as Fraud"></i></span>
+                                    </td>
+                                    <td class="p-4 text-xs text-slate-600">Oct 2, 2026<br><span class="text-[10px] text-slate-400">11:15 AM</span></td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-slate-800 text-sm">Guest User</p>
+                                        <p class="text-[10px] text-slate-500">suspect_email@temp.com</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="flex -space-x-2">
+                                                <img class="w-6 h-6 rounded border-2 border-white bg-slate-100" src="https://placehold.co/24x24/10b981/ffffff?text=GM" alt="Item">
+                                            </div>
+                                            <p class="text-xs text-slate-600 font-medium line-through">Elite Gaming Mouse</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-right font-black text-slate-800">$59.90</td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-rose-100 text-rose-700 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-times mr-1"></i> Voided</span>
+                                        <div class="text-[10px] text-slate-500 font-medium mt-1.5 flex items-center justify-center gap-1"><i class="fas fa-wallet text-slate-600"></i> Store Credit</div>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-rose-100 text-rose-700 border border-rose-200 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-ban mr-1"></i> Cancelled</span>
+                                    </td>
+                                    <td class="p-4 text-right">
+                                        <button class="bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded text-xs font-bold shadow-sm hover:bg-slate-50 transition">Details</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Processing Order -->
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-4"><input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"></td>
+                                    <td class="p-4">
+                                        <span class="font-black text-indigo-600 hover:underline cursor-pointer">#ORD-10990</span>
+                                    </td>
+                                    <td class="p-4 text-xs text-slate-600">Oct 4, 2026<br><span class="text-[10px] text-slate-400">08:05 AM</span></td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-slate-800 text-sm">Marcus Johnson</p>
+                                        <p class="text-[10px] text-slate-500">mj_designs@email.com</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="flex -space-x-2">
+                                                <img class="w-6 h-6 rounded border-2 border-white bg-slate-100" src="https://placehold.co/24x24/14b8a6/ffffff?text=DM" alt="Item">
+                                            </div>
+                                            <p class="text-xs text-slate-600 font-medium">Premium Desk Mat</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-right font-black text-slate-800">$29.90</td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-check mr-1"></i> Paid</span>
+                                        <div class="text-[10px] text-slate-500 font-medium mt-1.5 flex items-center justify-center gap-1"><i class="fab fa-cc-mastercard text-rose-500"></i> **** 8891</div>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-blue-100 text-blue-700 border border-blue-200 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-sync fa-spin mr-1"></i> Processing</span>
+                                    </td>
+                                    <td class="p-4 text-right">
+                                        <button class="bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded text-xs font-bold shadow-sm hover:bg-slate-50 transition">Fulfill</button>
+                                    </td>
+                                </tr>
+
+                                <!-- Completed Order -->
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-4"><input type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"></td>
+                                    <td class="p-4">
+                                        <span class="font-black text-indigo-600 hover:underline cursor-pointer">#ORD-10962</span>
+                                    </td>
+                                    <td class="p-4 text-xs text-slate-600">Oct 2, 2026<br><span class="text-[10px] text-slate-400">09:12 AM</span></td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-slate-800 text-sm">Emma Watson</p>
+                                        <p class="text-[10px] text-slate-500">emma.w@email.com</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="flex -space-x-2">
+                                                <img class="w-6 h-6 rounded border-2 border-white bg-slate-100" src="https://placehold.co/24x24/8b5cf6/ffffff?text=MB" alt="Item">
+                                                <img class="w-6 h-6 rounded border-2 border-white bg-slate-100" src="https://placehold.co/24x24/ec4899/ffffff?text=NC" alt="Item">
+                                            </div>
+                                            <p class="text-xs text-slate-600 font-medium">Messenger Bag <span class="text-slate-400 font-normal">and 1 more</span></p>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-right font-black text-slate-800">$240.35</td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-check mr-1"></i> Paid</span>
+                                        <div class="text-[10px] text-slate-500 font-medium mt-1.5 flex items-center justify-center gap-1"><i class="fas fa-money-bill-wave text-emerald-600"></i> Cash on Delivery</div>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-truck mr-1"></i> Delivered</span>
+                                    </td>
+                                    <td class="p-4 text-right">
+                                        <button class="bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded text-xs font-bold shadow-sm hover:bg-slate-50 transition">Details</button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination Footer -->
+                    <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+                        <p class="text-xs text-slate-500">Showing <span class="font-bold text-slate-800">1 to 5</span> of <span class="font-bold text-slate-800">12,482</span> orders</p>
+                        <div class="flex gap-1">
+                            <button class="px-3 py-1 bg-white border border-slate-300 rounded text-sm text-slate-400 cursor-not-allowed">Previous</button>
+                            <button class="px-3 py-1 bg-indigo-600 border border-indigo-600 rounded text-sm text-white font-bold">1</button>
+                            <button class="px-3 py-1 bg-white border border-slate-300 rounded text-sm text-slate-600 hover:bg-slate-50">2</button>
+                            <button class="px-3 py-1 bg-white border border-slate-300 rounded text-sm text-slate-600 hover:bg-slate-50">3</button>
+                            <button class="px-3 py-1 bg-white border border-slate-300 rounded text-sm text-slate-600 hover:bg-slate-50">Next</button>
+                        </div>
+                    </div>
+                </div>

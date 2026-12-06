@@ -19,6 +19,12 @@ export default function Footer() {
                 { label: 'Wishlist', href: '/wishlist' },
             ],
         },
+        {
+            title: 'Information',
+            links: [
+                { label: 'Privacy Policy', href: '/privacy-policy' },
+            ],
+        },
         ...(supportEmail || supportPhone ? [{
             title: 'Support',
             links: [

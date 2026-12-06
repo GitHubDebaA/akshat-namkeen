@@ -1,0 +1,284 @@
+<div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Return Orders Hub</h2>
+                        <p class="text-sm text-slate-500 mt-1">Track return journeys from customer request to final QA and refund.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-50 transition"><i class="fas fa-cog mr-2"></i> Return Rules</button>
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-indigo-700 transition"><i class="fas fa-download mr-2"></i> Export Data</button>
+                    </div>
+                </div>
+
+                <!-- Return KPIs -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Total Returns</p>
+                            <h3 class="text-2xl font-black text-slate-800">342</h3>
+                            <p class="text-[10px] text-slate-500 font-medium mt-1">This month (2.7% rate)</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500"><i class="fas fa-box-open"></i></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm flex items-center justify-between relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-2 h-full bg-amber-500"></div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Pending Pickup</p>
+                            <h3 class="text-2xl font-black text-slate-800">45</h3>
+                            <p class="text-[10px] text-amber-600 font-bold mt-1">Action required by courier</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 mr-2"><i class="fas fa-truck-loading"></i></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-indigo-200 shadow-sm flex items-center justify-between relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-2 h-full bg-indigo-500"></div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">In QA Check</p>
+                            <h3 class="text-2xl font-black text-slate-800">18</h3>
+                            <p class="text-[10px] text-indigo-500 font-bold mt-1">Arrived at warehouse</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-500 mr-2"><i class="fas fa-search-plus"></i></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Refunded</p>
+                            <h3 class="text-2xl font-black text-slate-800">$12,450</h3>
+                            <p class="text-[10px] text-emerald-600 font-bold mt-1">Processed this month</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-500"><i class="fas fa-hand-holding-usd"></i></div>
+                    </div>
+                </div>
+
+                <!-- Main Split Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Left: Returns List -->
+                    <div class="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col h-[750px] overflow-hidden">
+                        <div class="p-4 border-b border-slate-100 bg-slate-50/50">
+                            <div class="relative w-full mb-3">
+                                <i class="fas fa-search absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+                                <input type="text" placeholder="Search Return ID or Order ID..." class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500 shadow-sm">
+                            </div>
+                            <div class="flex gap-2">
+                                <select class="border border-slate-300 rounded-lg px-2 py-1.5 text-xs shadow-sm outline-none focus:border-indigo-500 flex-1 bg-white">
+                                    <option>Status: All Active</option>
+                                    <option>Pending Pickup</option>
+                                    <option>QA Check</option>
+                                </select>
+                                <button class="bg-white border border-slate-300 text-slate-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-slate-50"><i class="fas fa-filter"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- List Items -->
+                        <div class="flex-1 overflow-y-auto p-2 space-y-2 bg-slate-50/30">
+                            <!-- Active Selected Item (QA Check) -->
+                            <div class="bg-white border-2 border-indigo-500 rounded-lg p-3 cursor-pointer shadow-md relative">
+                                <div class="absolute -left-0.5 top-3 bottom-3 w-1 bg-indigo-500 rounded-r"></div>
+                                <div class="flex justify-between items-start mb-2 pl-1">
+                                    <div>
+                                        <p class="text-sm font-black text-slate-800">#RET-89241</p>
+                                        <p class="text-[10px] text-slate-500">Order: #ORD-10962</p>
+                                    </div>
+                                    <span class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border border-indigo-200">QA Check</span>
+                                </div>
+                                <div class="flex items-center gap-3 pl-1">
+                                    <img src="https://placehold.co/32x32/10b981/ffffff?text=GM" class="rounded border border-slate-200" alt="Item">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-700 truncate w-40">Elite Gaming Mouse</p>
+                                        <p class="text-[10px] text-rose-500 font-medium">Reason: Defective / Not Working</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item (Pending Pickup) -->
+                            <div class="bg-white border border-slate-200 rounded-lg p-3 cursor-pointer hover:border-slate-300 hover:shadow-sm transition">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <p class="text-sm font-black text-slate-800">#RET-89242</p>
+                                        <p class="text-[10px] text-slate-500">Order: #ORD-10884</p>
+                                    </div>
+                                    <span class="bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border border-amber-200">Pickup</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <img src="https://placehold.co/32x32/f59e0b/ffffff?text=SW" class="rounded border border-slate-200" alt="Item">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-700 truncate w-40">Smart Fitness Watch</p>
+                                        <p class="text-[10px] text-slate-500 font-medium">Reason: Changed Mind</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item (Refunded) -->
+                            <div class="bg-white border border-slate-200 rounded-lg p-3 cursor-pointer hover:border-slate-300 hover:shadow-sm transition opacity-75">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <p class="text-sm font-black text-slate-800">#RET-89230</p>
+                                        <p class="text-[10px] text-slate-500">Order: #ORD-10712</p>
+                                    </div>
+                                    <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border border-emerald-200">Refunded</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <img src="https://placehold.co/32x32/4f46e5/ffffff?text=WE" class="rounded border border-slate-200" alt="Item">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-700 truncate w-40">Wireless Earbuds Pro</p>
+                                        <p class="text-[10px] text-slate-500 font-medium">Reason: Received Wrong Color</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Detailed Journey Explorer -->
+                    <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col h-[750px] relative overflow-hidden">
+                        
+                        <!-- Header Context -->
+                        <div class="p-6 border-b border-slate-100 bg-slate-50 flex justify-between items-start">
+                            <div>
+                                <div class="flex items-center gap-3 mb-1">
+                                    <h3 class="text-xl font-black text-slate-800">Return #RET-89241</h3>
+                                    <span class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border border-indigo-200 flex items-center"><i class="fas fa-spinner fa-spin mr-1.5"></i> Warehouse QA</span>
+                                </div>
+                                <p class="text-sm text-slate-500">Linked to Order: <a href="#" class="text-indigo-600 hover:underline font-bold">#ORD-10962</a> • Initiated Oct 2, 2026</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-slate-500 mb-1">Expected Refund Amount</p>
+                                <p class="text-2xl font-black text-emerald-600">$59.90</p>
+                            </div>
+                        </div>
+
+                        <!-- Product & Customer Summary -->
+                        <div class="p-4 border-b border-slate-100 flex grid grid-cols-2 gap-4 bg-white">
+                            <div class="flex items-center gap-4">
+                                <img src="https://placehold.co/60x60/10b981/ffffff?text=GM" class="rounded-lg shadow-sm border border-slate-200" alt="Product">
+                                <div>
+                                    <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-0.5">Returning Item</p>
+                                    <p class="font-bold text-slate-800 text-sm">Elite Gaming Mouse</p>
+                                    <p class="text-[10px] text-slate-500">SKU-GM-02 • Qty: 1</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 border-l border-slate-100 pl-4">
+                                <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-lg"><i class="fas fa-user"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-0.5">Customer</p>
+                                    <p class="font-bold text-slate-800 text-sm">David Mitchell</p>
+                                    <p class="text-[10px] text-slate-500">david.m@email.com • +1 (555) 019-2811</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vertical Journey Timeline -->
+                        <div class="flex-1 overflow-y-auto p-6 bg-slate-50/50">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-6">Return Progress Tracker</h4>
+                            
+                            <div class="relative pl-8 space-y-8">
+                                <!-- Connecting Vertical Line -->
+                                <div class="absolute left-[15px] top-2 bottom-6 w-0.5 bg-slate-200"></div>
+                                <div class="absolute left-[15px] top-2 h-[50%] w-0.5 bg-indigo-500"></div>
+
+                                <!-- Step 1: Requested (Completed) -->
+                                <div class="relative">
+                                    <div class="absolute -left-[39px] top-0.5 w-6 h-6 bg-emerald-500 rounded-full border-4 border-white shadow-sm flex items-center justify-center z-10 text-white">
+                                        <i class="fas fa-check text-[8px]"></i>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="text-sm font-bold text-slate-800">1. Return Requested</h4>
+                                            <span class="text-[10px] font-bold text-slate-400">Oct 2 • 09:14 AM</span>
+                                        </div>
+                                        <div class="bg-rose-50 border border-rose-100 p-3 rounded-lg mb-3">
+                                            <p class="text-xs font-bold text-rose-700 mb-1">Reason: Defective / Does Not Work</p>
+                                            <p class="text-xs text-rose-600">"The scroll wheel randomly jumps backwards. Unusable for gaming. Need a refund."</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-[10px] font-bold text-slate-500 mb-1.5 uppercase">Customer Uploaded Evidence:</p>
+                                            <div class="flex gap-2">
+                                                <div class="w-12 h-12 rounded border border-slate-200 overflow-hidden cursor-pointer"><img src="https://placehold.co/100/e2e8f0/64748b?text=Img1" class="w-full h-full object-cover"></div>
+                                                <div class="w-12 h-12 rounded border border-slate-200 overflow-hidden cursor-pointer"><img src="https://placehold.co/100/e2e8f0/64748b?text=Vid" class="w-full h-full object-cover"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2: Pickup (Completed) -->
+                                <div class="relative">
+                                    <div class="absolute -left-[39px] top-0.5 w-6 h-6 bg-emerald-500 rounded-full border-4 border-white shadow-sm flex items-center justify-center z-10 text-white">
+                                        <i class="fas fa-check text-[8px]"></i>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="text-sm font-bold text-slate-800">2. Pickup Successful</h4>
+                                            <span class="text-[10px] font-bold text-slate-400">Oct 3 • 02:45 PM</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-xs text-slate-600 bg-slate-50 p-2 rounded border border-slate-100">
+                                            <div class="flex items-center gap-2">
+                                                <i class="fas fa-truck text-slate-400 text-sm"></i>
+                                                <span>Logistics: <span class="font-bold text-slate-700">FedEx Express</span></span>
+                                            </div>
+                                            <span class="font-mono text-[10px]">AWB: 9284110023</span>
+                                        </div>
+                                        <p class="text-[10px] text-slate-500 mt-2"><i class="fas fa-info-circle mr-1"></i> Item picked up by agent (Rajiv K.) from customer address.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3: QA Check (Active) -->
+                                <div class="relative">
+                                    <div class="absolute -left-[39px] top-0.5 w-6 h-6 bg-indigo-600 rounded-full border-4 border-indigo-100 shadow-md flex items-center justify-center z-10 text-white ring-2 ring-indigo-200 animate-pulse">
+                                        <div class="w-2 h-2 bg-white rounded-full"></div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-xl border-2 border-indigo-500 shadow-md relative overflow-hidden">
+                                        <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-50 rounded-full -mr-12 -mt-12 opacity-50 pointer-events-none"></div>
+                                        
+                                        <div class="flex justify-between items-start mb-3 relative z-10">
+                                            <div>
+                                                <h4 class="text-sm font-bold text-indigo-700">3. Warehouse QA Check</h4>
+                                                <p class="text-[10px] text-slate-500">Item arrived at warehouse. Action required.</p>
+                                            </div>
+                                            <span class="text-[10px] font-bold text-indigo-500 bg-indigo-50 px-2 py-1 rounded">Today • In Progress</span>
+                                        </div>
+                                        
+                                        <!-- Interactive QA Checklist for Admin -->
+                                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 mt-3 relative z-10">
+                                            <p class="text-[10px] font-bold text-slate-500 mb-2 uppercase">QA Officer Checklist</p>
+                                            <div class="space-y-2">
+                                                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                                                    <input type="checkbox" checked class="text-indigo-600 rounded"> Correct item received (SKU matches)
+                                                </label>
+                                                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                                                    <input type="checkbox" checked class="text-indigo-600 rounded"> All accessories included in box
+                                                </label>
+                                                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                                                    <input type="checkbox" class="text-indigo-600 rounded"> Defect verified (Scroll wheel faulty)
+                                                </label>
+                                            </div>
+                                            <div class="mt-3 pt-3 border-t border-slate-200">
+                                                <input type="text" placeholder="Add QA Notes (Optional)..." class="w-full text-xs p-2 rounded border border-slate-300 focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 4: Refund (Pending) -->
+                                <div class="relative">
+                                    <div class="absolute -left-[39px] top-0.5 w-6 h-6 bg-slate-200 rounded-full border-4 border-white shadow-sm flex items-center justify-center z-10 text-slate-400">
+                                        <div class="w-2 h-2 bg-slate-400 rounded-full"></div>
+                                    </div>
+                                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm opacity-60">
+                                        <div class="flex justify-between items-start">
+                                            <h4 class="text-sm font-bold text-slate-600">4. Issue Refund</h4>
+                                            <span class="text-[10px] font-bold text-slate-400">Pending QA Approval</span>
+                                        </div>
+                                        <p class="text-[10px] text-slate-500 mt-1">A refund of $59.90 will be credited to original payment method (Visa ending in 4242).</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Action Bar Bottom -->
+                        <div class="p-4 border-t border-slate-200 bg-white flex justify-between items-center shrink-0">
+                            <button class="text-rose-600 px-4 py-2 rounded text-sm font-bold hover:bg-rose-50 transition border border-transparent hover:border-rose-200">Reject Return</button>
+                            <div class="flex gap-2">
+                                <button class="bg-slate-100 text-slate-700 px-4 py-2 rounded shadow-sm text-sm font-bold hover:bg-slate-200 transition">Save Draft</button>
+                                <button class="bg-indigo-600 text-white px-6 py-2 rounded shadow-md text-sm font-bold hover:bg-indigo-700 transition flex items-center"><i class="fas fa-check-double mr-2"></i> Approve QA & Initiate Refund</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>

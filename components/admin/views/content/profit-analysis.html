@@ -1,0 +1,214 @@
+<!-- Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Profit Analysis</h2>
+                        <p class="text-sm text-slate-500 mt-1">Order-level breakdown of revenue, deductions, and net margins.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <select class="border border-slate-300 p-2 rounded text-sm bg-white shadow-sm outline-none focus:border-indigo-500">
+                            <option>This Month</option>
+                            <option>Last Month</option>
+                            <option>Q3 2026</option>
+                        </select>
+                        <button class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-emerald-700 transition flex items-center">
+                            <i class="fas fa-file-excel mr-2"></i> Export P&L
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Profit KPIs -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-emerald-500">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Total Net Profit</p>
+                        <h3 class="text-2xl font-black text-emerald-600">$24,842.50</h3>
+                        <p class="text-[10px] text-emerald-500 font-bold mt-1"><i class="fas fa-arrow-up mr-1"></i> 8.4% vs last month</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-indigo-500">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Avg Profit Margin</p>
+                        <h3 class="text-2xl font-black text-slate-800">22.4%</h3>
+                        <p class="text-[10px] text-slate-400 font-bold mt-1">After all deductions</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-amber-500">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Total Shipping Cost</p>
+                        <h3 class="text-2xl font-black text-slate-800">$4,120.00</h3>
+                        <p class="text-[10px] text-rose-500 font-bold mt-1"><i class="fas fa-arrow-up mr-1"></i> 2.1% logistics hike</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-rose-500">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">PG Gateway Fees</p>
+                        <h3 class="text-2xl font-black text-slate-800">$1,894.20</h3>
+                        <p class="text-[10px] text-slate-400 font-bold mt-1">Avg 2% per transaction</p>
+                    </div>
+                </div>
+
+                <!-- Profit Data Grid -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-x-auto shadow-sm pb-4">
+                    <div class="p-4 border-b border-slate-100 flex gap-4 bg-slate-50">
+                        <div class="relative w-80">
+                            <i class="fas fa-search absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+                            <input type="text" placeholder="Search Order ID, Product, or SKU..." class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500 shadow-sm bg-white">
+                        </div>
+                        <select class="border border-slate-300 rounded-lg px-4 py-2 text-sm bg-white shadow-sm outline-none focus:border-indigo-500">
+                            <option>Status: Delivered Only</option>
+                            <option>Status: All Orders</option>
+                        </select>
+                    </div>
+
+                    <table class="w-full text-left text-xs whitespace-nowrap">
+                        <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                            <tr>
+                                <th class="p-3 font-bold border-r border-slate-200 text-center" colspan="4">Order & Item Details</th>
+                                <th class="p-3 font-bold border-r border-slate-200 text-center bg-indigo-50/50" colspan="4">Revenue Setup</th>
+                                <th class="p-3 font-bold border-r border-slate-200 text-center bg-rose-50/50" colspan="5">Deductions / Costs</th>
+                                <th class="p-3 font-bold text-center bg-emerald-50/50" colspan="2">Final Output</th>
+                            </tr>
+                            <tr class="border-b border-slate-200 text-[10px] uppercase tracking-wider">
+                                <!-- Order Details -->
+                                <th class="p-3 border-r border-slate-200 font-bold">Order ID</th>
+                                <th class="p-3 border-r border-slate-200 font-bold">Status</th>
+                                <th class="p-3 border-r border-slate-200 font-bold">Product</th>
+                                <th class="p-3 border-r border-slate-200 font-bold">SKU</th>
+                                
+                                <!-- Revenue Setup -->
+                                <th class="p-3 border-r border-slate-200 font-bold text-center bg-indigo-50/20">Qty</th>
+                                <th class="p-3 border-r border-slate-200 font-bold text-right bg-indigo-50/20">MRP</th>
+                                <th class="p-3 border-r border-slate-200 font-bold text-right bg-indigo-50/20">Discount</th>
+                                <th class="p-3 border-r border-slate-200 font-bold text-right bg-indigo-50/20">Selling Price</th>
+                                
+                                <!-- Deductions -->
+                                <th class="p-3 border-r border-slate-200 font-bold text-right bg-rose-50/20">CGST</th>
+                                <th class="p-3 border-r border-slate-200 font-bold text-right bg-rose-50/20">SGST</th>
+                                <th class="p-3 border-r border-slate-200 font-bold text-right bg-rose-50/20">IGST</th>
+                                <th class="p-3 border-r border-slate-200 font-bold text-right bg-rose-50/20">Shipping</th>
+                                <th class="p-3 border-r border-slate-200 font-bold text-right bg-rose-50/20">PG Cost</th>
+                                
+                                <!-- Output -->
+                                <th class="p-3 border-r border-emerald-100 font-bold text-right bg-emerald-50/20">Net Profit</th>
+                                <th class="p-3 font-bold text-center bg-emerald-50/20">Margin %</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <!-- Row 1 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-3 font-mono font-bold text-indigo-600">ORD-10992</td>
+                                <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">Delivered</span></td>
+                                <td class="p-3 font-bold text-slate-800">Wireless Earbuds Pro</td>
+                                <td class="p-3 text-slate-500 font-mono text-[10px]">SKU-WE-01</td>
+                                
+                                <td class="p-3 text-center font-bold text-slate-700">1</td>
+                                <td class="p-3 text-right text-slate-500 line-through">$129.00</td>
+                                <td class="p-3 text-right text-emerald-600 font-medium">$40.00</td>
+                                <td class="p-3 text-right font-bold text-slate-800">$89.00</td>
+                                
+                                <td class="p-3 text-right text-slate-600">-$3.56</td>
+                                <td class="p-3 text-right text-slate-600">-$3.56</td>
+                                <td class="p-3 text-right text-slate-400">-$0.00</td>
+                                <td class="p-3 text-right text-slate-600">-$4.50</td>
+                                <td class="p-3 text-right text-slate-600">-$1.78 <span class="text-[9px] text-slate-400 block">Stripe (2%)</span></td>
+                                
+                                <td class="p-3 text-right font-black text-emerald-600 text-sm">$32.60</td>
+                                <td class="p-3 text-center"><span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded text-[10px] font-bold">36.6%</span></td>
+                            </tr>
+                            
+                            <!-- Row 2 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-3 font-mono font-bold text-indigo-600">ORD-10988</td>
+                                <td class="p-3"><span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">Processing</span></td>
+                                <td class="p-3 font-bold text-slate-800">Elite Gaming Mouse</td>
+                                <td class="p-3 text-slate-500 font-mono text-[10px]">SKU-GM-02</td>
+                                
+                                <td class="p-3 text-center font-bold text-slate-700">2</td>
+                                <td class="p-3 text-right text-slate-500 line-through">$159.98</td>
+                                <td class="p-3 text-right text-emerald-600 font-medium">$40.18</td>
+                                <td class="p-3 text-right font-bold text-slate-800">$119.80</td>
+                                
+                                <td class="p-3 text-right text-slate-400">-$0.00</td>
+                                <td class="p-3 text-right text-slate-400">-$0.00</td>
+                                <td class="p-3 text-right text-slate-600">-$9.58</td>
+                                <td class="p-3 text-right text-slate-600">-$6.00</td>
+                                <td class="p-3 text-right text-slate-600">-$2.40 <span class="text-[9px] text-slate-400 block">PayPal</span></td>
+                                
+                                <td class="p-3 text-right font-black text-emerald-600 text-sm">$28.20</td>
+                                <td class="p-3 text-center"><span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded text-[10px] font-bold">23.5%</span></td>
+                            </tr>
+
+                            <!-- Row 3 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-3 font-mono font-bold text-indigo-600">ORD-10962</td>
+                                <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">Delivered</span></td>
+                                <td class="p-3 font-bold text-slate-800">Premium Desk Mat</td>
+                                <td class="p-3 text-slate-500 font-mono text-[10px]">SKU-DM-22</td>
+                                
+                                <td class="p-3 text-center font-bold text-slate-700">1</td>
+                                <td class="p-3 text-right text-slate-500 line-through">$39.00</td>
+                                <td class="p-3 text-right text-emerald-600 font-medium">$9.10</td>
+                                <td class="p-3 text-right font-bold text-slate-800">$29.90</td>
+                                
+                                <td class="p-3 text-right text-slate-600">-$1.19</td>
+                                <td class="p-3 text-right text-slate-600">-$1.20</td>
+                                <td class="p-3 text-right text-slate-400">-$0.00</td>
+                                <td class="p-3 text-right text-slate-600">-$3.50</td>
+                                <td class="p-3 text-right text-slate-600">-$0.00 <span class="text-[9px] text-slate-400 block">COD</span></td>
+                                
+                                <td class="p-3 text-right font-black text-emerald-600 text-sm">$9.01</td>
+                                <td class="p-3 text-center"><span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded text-[10px] font-bold">30.1%</span></td>
+                            </tr>
+
+                            <!-- Row 4 -->
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-3 font-mono font-bold text-indigo-600">ORD-10955</td>
+                                <td class="p-3"><span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">Delivered</span></td>
+                                <td class="p-3 font-bold text-slate-800">Smart Fitness Watch</td>
+                                <td class="p-3 text-slate-500 font-mono text-[10px]">SKU-SW-05</td>
+                                
+                                <td class="p-3 text-center font-bold text-slate-700">1</td>
+                                <td class="p-3 text-right text-slate-500 line-through">$199.99</td>
+                                <td class="p-3 text-right text-emerald-600 font-medium">$50.00</td>
+                                <td class="p-3 text-right font-bold text-slate-800">$149.99</td>
+                                
+                                <td class="p-3 text-right text-slate-400">-$0.00</td>
+                                <td class="p-3 text-right text-slate-400">-$0.00</td>
+                                <td class="p-3 text-right text-slate-600">-$12.00</td>
+                                <td class="p-3 text-right text-emerald-600 font-bold">Free</td>
+                                <td class="p-3 text-right text-slate-600">-$3.00 <span class="text-[9px] text-slate-400 block">Credit Card</span></td>
+                                
+                                <td class="p-3 text-right font-black text-emerald-600 text-sm">$54.99</td>
+                                <td class="p-3 text-center"><span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded text-[10px] font-bold">36.6%</span></td>
+                            </tr>
+                            
+                            <!-- Row 5 (Returned/Negative Profit Example) -->
+                            <tr class="hover:bg-rose-50/30 transition-colors">
+                                <td class="p-3 font-mono font-bold text-indigo-600">ORD-10910</td>
+                                <td class="p-3"><span class="bg-rose-100 text-rose-700 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">Returned</span></td>
+                                <td class="p-3 font-bold text-slate-800">Classic Messenger Bag</td>
+                                <td class="p-3 text-slate-500 font-mono text-[10px]">SKU-LB-08</td>
+                                
+                                <td class="p-3 text-center font-bold text-slate-700">1</td>
+                                <td class="p-3 text-right text-slate-500 line-through">$119.90</td>
+                                <td class="p-3 text-right text-slate-400">$0.00</td>
+                                <td class="p-3 text-right font-bold text-slate-400">$0.00 <span class="text-[9px] block text-rose-500">Refunded</span></td>
+                                
+                                <td class="p-3 text-right text-slate-400">-$0.00</td>
+                                <td class="p-3 text-right text-slate-400">-$0.00</td>
+                                <td class="p-3 text-right text-slate-400">-$0.00</td>
+                                <td class="p-3 text-right text-rose-600 font-bold">-$8.00 <span class="text-[9px] block">Reverse Logistics</span></td>
+                                <td class="p-3 text-right text-slate-600">-$2.40 <span class="text-[9px] text-slate-400 block">Non-ref PG Fee</span></td>
+                                
+                                <td class="p-3 text-right font-black text-rose-600 text-sm">-$10.40</td>
+                                <td class="p-3 text-center"><span class="bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded text-[10px] font-bold">-100%</span></td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="bg-slate-100 font-bold border-t border-slate-300 text-slate-800">
+                            <tr>
+                                <td class="p-3 text-right" colspan="7">Page Totals:</td>
+                                <td class="p-3 text-right">$388.69</td>
+                                <td class="p-3 text-right text-rose-600">-$4.75</td>
+                                <td class="p-3 text-right text-rose-600">-$4.76</td>
+                                <td class="p-3 text-right text-rose-600">-$21.58</td>
+                                <td class="p-3 text-right text-rose-600">-$22.00</td>
+                                <td class="p-3 text-right text-rose-600">-$9.58</td>
+                                <td class="p-3 text-right text-emerald-600 text-sm">$114.40</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>

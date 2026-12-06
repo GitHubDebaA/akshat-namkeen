@@ -1,0 +1,183 @@
+<!-- Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">GST & Tax Management</h2>
+                        <p class="text-sm text-slate-500 mt-1">Automated tax bifurcation, slab tracking, and return-ready reports.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <select class="border border-slate-300 rounded-lg px-4 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 bg-white font-bold text-slate-700">
+                            <option>October 2026</option>
+                            <option>September 2026</option>
+                            <option>August 2026</option>
+                            <option>Q2 (Jul-Sep) 2026</option>
+                        </select>
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-indigo-700 transition flex items-center">
+                            <i class="fas fa-file-export mr-2"></i> Export GSTR-1
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GST KPIs (Summary) -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-slate-800">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Total Taxable Value</p>
+                        <h3 class="text-2xl font-black text-slate-800">$105,420.00</h3>
+                        <p class="text-[10px] text-slate-400 font-bold mt-1">Base value before taxes</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-emerald-500 relative overflow-hidden">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Total GST Collected</p>
+                        <h3 class="text-2xl font-black text-emerald-600">$16,354.20</h3>
+                        <p class="text-[10px] text-emerald-500 font-bold mt-1"><i class="fas fa-arrow-up mr-1"></i> 4.2% vs last month</p>
+                        <i class="fas fa-landmark absolute right-4 top-1/2 -translate-y-1/2 text-4xl text-emerald-50 opacity-50"></i>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-indigo-500">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">IGST (Inter-State)</p>
+                        <h3 class="text-2xl font-black text-indigo-700">$11,240.50</h3>
+                        <p class="text-[10px] text-indigo-500 font-bold mt-1">68.7% of total tax</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-amber-500">
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">CGST + SGST (Intra-State)</p>
+                        <h3 class="text-2xl font-black text-amber-600">$5,113.70</h3>
+                        <p class="text-[10px] text-amber-600 font-bold mt-1">Equal split of $2,556.85 each</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <!-- Tax Slabs Bifurcation -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm lg:col-span-2">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-bold text-slate-800">Sales by GST Slabs</h3>
+                            <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">Outward Supplies</span>
+                        </div>
+                        
+                        <div class="space-y-5">
+                            <!-- 18% Slab -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="font-bold text-slate-800 flex items-center"><span class="w-3 h-3 rounded-full bg-indigo-500 mr-2"></span> 18% Slab (Electronics & Accessories)</span>
+                                    <div class="text-right">
+                                        <span class="text-slate-800 font-black">$68,500.00</span>
+                                        <span class="text-slate-500 font-medium ml-2 text-xs">Tax: $12,330.00</span>
+                                    </div>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-indigo-500 h-full rounded-full" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- 12% Slab -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="font-bold text-slate-800 flex items-center"><span class="w-3 h-3 rounded-full bg-sky-500 mr-2"></span> 12% Slab (Apparel & Tech Prep)</span>
+                                    <div class="text-right">
+                                        <span class="text-slate-800 font-black">$22,400.00</span>
+                                        <span class="text-slate-500 font-medium ml-2 text-xs">Tax: $2,688.00</span>
+                                    </div>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-sky-500 h-full rounded-full" style="width: 21%"></div>
+                                </div>
+                            </div>
+
+                            <!-- 5% Slab -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="font-bold text-slate-800 flex items-center"><span class="w-3 h-3 rounded-full bg-emerald-500 mr-2"></span> 5% Slab (Essential Goods & Footwear)</span>
+                                    <div class="text-right">
+                                        <span class="text-slate-800 font-black">$12,020.00</span>
+                                        <span class="text-slate-500 font-medium ml-2 text-xs">Tax: $601.00</span>
+                                    </div>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-emerald-500 h-full rounded-full" style="width: 11%"></div>
+                                </div>
+                            </div>
+
+                            <!-- 28% Slab -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <span class="font-bold text-slate-800 flex items-center"><span class="w-3 h-3 rounded-full bg-rose-500 mr-2"></span> 28% Slab (Luxury & Electronic Monitors)</span>
+                                    <div class="text-right">
+                                        <span class="text-slate-800 font-black">$2,500.00</span>
+                                        <span class="text-slate-500 font-medium ml-2 text-xs">Tax: $700.00</span>
+                                    </div>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                                    <div class="bg-rose-500 h-full rounded-full" style="width: 3%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Tax Credit (ITC) Summary -->
+                    <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100 shadow-sm flex flex-col justify-center">
+                        <h3 class="text-lg font-bold text-indigo-900 mb-2">Input Tax Credit (ITC)</h3>
+                        <p class="text-sm text-indigo-700 mb-6">Available credit from purchases to offset liability.</p>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center border-b border-indigo-200 pb-2">
+                                <span class="font-medium text-indigo-800">CGST Credit</span>
+                                <span class="font-bold text-indigo-900">$1,100.00</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-indigo-200 pb-2">
+                                <span class="font-medium text-indigo-800">SGST Credit</span>
+                                <span class="font-bold text-indigo-900">$1,100.00</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-indigo-200 pb-2">
+                                <span class="font-medium text-indigo-800">IGST Credit</span>
+                                <span class="font-bold text-indigo-900">$4,500.00</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-2">
+                                <span class="font-black text-indigo-900">Total ITC Available</span>
+                                <span class="font-black text-emerald-600 text-lg">$6,700.00</span>
+                            </div>
+                        </div>
+                        <button class="mt-6 w-full bg-indigo-600 text-white py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-indigo-700 transition">Claim ITC & Offset</button>
+                    </div>
+                </div>
+
+                <!-- Ready-Made Reports Section -->
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Ready-Made GST Reports</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <!-- GSTR-1 Report -->
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition group">
+                            <div>
+                                <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center mb-4 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                                    <i class="fas fa-file-invoice text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 mb-1">GSTR-1 (Outward Supplies)</h4>
+                                <p class="text-xs text-slate-500 mb-5 leading-relaxed">Auto-compiled report of all B2B, B2C, and Export sales formatted for direct GST portal upload.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-slate-50 border border-slate-200 text-slate-700 py-2 rounded-lg text-sm font-bold hover:bg-slate-100 transition flex items-center justify-center"><i class="fas fa-file-excel mr-2 text-emerald-600"></i> Excel</button>
+                                <button class="flex-1 bg-slate-50 border border-slate-200 text-slate-700 py-2 rounded-lg text-sm font-bold hover:bg-slate-100 transition flex items-center justify-center"><i class="fas fa-code mr-2 text-slate-500"></i> JSON</button>
+                            </div>
+                        </div>
+
+                        <!-- GSTR-3B Report -->
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition group">
+                            <div>
+                                <div class="w-12 h-12 bg-sky-50 text-sky-600 rounded-xl flex items-center justify-center mb-4 group-hover:bg-sky-600 group-hover:text-white transition-colors">
+                                    <i class="fas fa-chart-pie text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 mb-1">GSTR-3B (Monthly Summary)</h4>
+                                <p class="text-xs text-slate-500 mb-5 leading-relaxed">Summarized view of outward supplies and claimed Input Tax Credit (ITC) for your monthly tax payment.</p>
+                            </div>
+                            <button class="w-full bg-slate-50 border border-slate-200 text-slate-700 py-2 rounded-lg text-sm font-bold hover:bg-slate-100 transition flex items-center justify-center"><i class="fas fa-download mr-2 text-sky-600"></i> Download Summary PDF</button>
+                        </div>
+
+                        <!-- HSN Summary Report -->
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition group">
+                            <div>
+                                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center mb-4 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                                    <i class="fas fa-tags text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 mb-1">HSN-Wise Summary</h4>
+                                <p class="text-xs text-slate-500 mb-5 leading-relaxed">Detailed breakdown of goods sold classified by HSN codes, required as an annexure for GST filings.</p>
+                            </div>
+                            <button class="w-full bg-slate-50 border border-slate-200 text-slate-700 py-2 rounded-lg text-sm font-bold hover:bg-slate-100 transition flex items-center justify-center"><i class="fas fa-file-csv mr-2 text-amber-600"></i> Export CSV</button>
+                        </div>
+
+                    </div>
+                </div>

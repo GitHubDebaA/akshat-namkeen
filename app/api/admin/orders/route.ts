@@ -1,7 +1,6 @@
-import { getServerSession } from "next-auth";
 import { z } from "zod";
-import { authOptions } from "@/lib/auth";
-import { isAdminEmail } from "@/lib/admin";
+import type { Prisma } from "@prisma/client";
+import { getAdminSession } from "@/lib/admin";
 import { mapOrder } from "@/lib/mappers/order";
 import prisma from "@/lib/prisma";
 
@@ -26,19 +25,89 @@ const transitions: Record<z.infer<typeof statusSchema>, z.infer<typeof statusSch
 };
 
 async function requireAdmin() {
-    const session = await getServerSession(authOptions);
-    return isAdminEmail(session?.user?.email) ? session : null;
+    return getAdminSession();
 }
 
-export async function GET() {
+const tabs = new Set(["ALL", "PENDING", "PROCESSING", "DELIVERED", "CANCELLED"]);
+const dateFilters = new Set(["ALL", "TODAY", "7D", "30D"]);
+const paymentFilters = new Set(["ALL", "PAID", "PENDING", "FAILED", "REFUNDED"]);
+
+function indiaStartOfDay(now: Date) {
+    const indiaTime = new Date(now.getTime() + 330 * 60 * 1000);
+    return new Date(Date.UTC(indiaTime.getUTCFullYear(), indiaTime.getUTCMonth(), indiaTime.getUTCDate()) - 330 * 60 * 1000);
+}
+
+function indiaStartOfMonth(now: Date) {
+    const indiaTime = new Date(now.getTime() + 330 * 60 * 1000);
+    return new Date(Date.UTC(indiaTime.getUTCFullYear(), indiaTime.getUTCMonth(), 1) - 330 * 60 * 1000);
+}
+
+export async function GET(request: Request) {
     if (!(await requireAdmin())) return Response.json({ message: "Not found" }, { status: 404 });
     try {
-        const orders = await prisma.order.findMany({
-            include: { address: true, items: true, statusHistory: { orderBy: { createdAt: "asc" } } },
-            orderBy: { createdAt: "desc" },
-            take: 200,
+        const params = new URL(request.url).searchParams;
+        const rawPage = params.get("page");
+        const page = rawPage ? Number(rawPage) : 1;
+        const search = params.get("search")?.trim() ?? "";
+        const tab = params.get("tab") ?? "ALL";
+        const date = params.get("date") ?? "ALL";
+        const payment = params.get("payment") ?? "ALL";
+        if ((rawPage && (!/^\d{1,7}$/.test(rawPage) || !Number.isSafeInteger(page) || page < 1))
+            || search.length > 100 || !tabs.has(tab) || !dateFilters.has(date) || !paymentFilters.has(payment)) {
+            return Response.json({ message: "Invalid order filters." }, { status: 400 });
+        }
+
+        const monthStart = indiaStartOfMonth(new Date());
+        const dateStart = date === "TODAY" ? indiaStartOfDay(new Date())
+            : date === "7D" ? new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+                : date === "30D" ? new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) : null;
+        const conditions: Prisma.OrderWhereInput[] = [];
+        if (dateStart) conditions.push({ createdAt: { gte: dateStart } });
+        if (payment !== "ALL") conditions.push({ paymentStatus: payment as "PAID" | "PENDING" | "FAILED" | "REFUNDED" });
+        if (tab === "PENDING") conditions.push({ status: { in: ["PROCESSING", "CONFIRMED"] } });
+        else if (tab === "PROCESSING") conditions.push({ status: { in: ["PACKED", "SHIPPED", "OUT_FOR_DELIVERY"] } });
+        else if (tab === "DELIVERED" || tab === "CANCELLED") conditions.push({ status: tab });
+        if (search) conditions.push({
+            OR: [
+                { orderNumber: { contains: search, mode: "insensitive" } },
+                { user: { is: { name: { contains: search, mode: "insensitive" } } } },
+                { user: { is: { email: { contains: search, mode: "insensitive" } } } },
+                { items: { some: { OR: [
+                    { productName: { contains: search, mode: "insensitive" } },
+                    { variantName: { contains: search, mode: "insensitive" } },
+                ] } } },
+            ],
         });
-        return Response.json({ orders: orders.map(mapOrder) });
+        const where: Prisma.OrderWhereInput = conditions.length ? { AND: conditions } : {};
+        const pageSize = rawPage ? 25 : 200;
+        const [orders, total, pending, processing, cancelledThisMonth, delivered, filteredCount] = await Promise.all([
+            prisma.order.findMany({
+                where,
+                include: {
+                    address: true,
+                    items: true,
+                    statusHistory: { orderBy: { createdAt: "asc" } },
+                    user: { select: { name: true, email: true } },
+                },
+                orderBy: { createdAt: "desc" },
+                skip: (page - 1) * pageSize,
+                take: pageSize,
+            }),
+            prisma.order.count(),
+            prisma.order.count({ where: { status: { in: ["PROCESSING", "CONFIRMED"] } } }),
+            prisma.order.count({ where: { status: { in: ["PACKED", "SHIPPED", "OUT_FOR_DELIVERY"] } } }),
+            prisma.order.count({ where: { status: "CANCELLED", createdAt: { gte: monthStart } } }),
+            prisma.order.count({ where: { status: "DELIVERED" } }),
+            prisma.order.count({ where }),
+        ]);
+        return Response.json({
+            orders: orders.map((order) => ({
+                ...mapOrder(order),
+                customer: { name: order.user.name?.trim() || order.address.fullName, email: order.user.email },
+            })),
+            summary: { total, pending, processing, cancelledThisMonth, delivered },
+            pagination: { page, pageSize, total: filteredCount, totalPages: Math.max(1, Math.ceil(filteredCount / pageSize)) },
+        }, { headers: { "Cache-Control": "no-store, max-age=0" } });
     } catch (error) {
         console.error("Admin order list failed", error);
         return Response.json({ message: "Unable to load orders." }, { status: 500 });

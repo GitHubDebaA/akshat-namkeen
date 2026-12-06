@@ -1,0 +1,231 @@
+<div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Payment Transactions</h2>
+                        <p class="text-sm text-slate-500 mt-1">Track and manage all customer payments, refunds, and success rates.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-50 transition"><i class="fas fa-filter mr-2"></i> Filter</button>
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-indigo-700 transition"><i class="fas fa-download mr-2"></i> Export Transactions</button>
+                    </div>
+                </div>
+
+                <!-- 8 KPI Cards (2 rows of 4) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <!-- Total Payment Received -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Total Received</p>
+                            <h3 class="text-2xl font-black text-slate-800">$84,240</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-500"><i class="fas fa-dollar-sign"></i></div>
+                    </div>
+                    <!-- Credit Card -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Credit Card</p>
+                            <h3 class="text-2xl font-black text-slate-800">$32,150</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-600"><i class="fab fa-cc-visa"></i></div>
+                    </div>
+                    <!-- Debit Card -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Debit Card</p>
+                            <h3 class="text-2xl font-black text-slate-800">$14,580</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-600"><i class="fas fa-credit-card"></i></div>
+                    </div>
+                    <!-- UPI -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">UPI</p>
+                            <h3 class="text-2xl font-black text-slate-800">$22,890</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-600"><i class="fas fa-mobile-alt"></i></div>
+                    </div>
+                    <!-- Netbanking -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Netbanking</p>
+                            <h3 class="text-2xl font-black text-slate-800">$8,420</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-600"><i class="fas fa-university"></i></div>
+                    </div>
+                    <!-- COD -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Cash on Delivery</p>
+                            <h3 class="text-2xl font-black text-slate-800">$6,200</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-600"><i class="fas fa-money-bill-wave"></i></div>
+                    </div>
+                    <!-- Refund Issued -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Refund Issued</p>
+                            <h3 class="text-2xl font-black text-rose-600">$4,250</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center text-rose-500"><i class="fas fa-undo"></i></div>
+                    </div>
+                    <!-- Success Rate -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Success Rate</p>
+                            <h3 class="text-2xl font-black text-emerald-600">98.4%</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-500"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                </div>
+
+                <!-- Payments Data Grid -->
+                <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                        <div class="relative w-72">
+                            <i class="fas fa-search absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+                            <input type="text" placeholder="Search Trxn ID, Order or Customer..." class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-indigo-500 shadow-sm bg-white">
+                        </div>
+                        <select class="border border-slate-300 rounded-lg px-4 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 bg-white font-bold text-slate-700">
+                            <option>Status: All Transactions</option>
+                            <option>Successful</option>
+                            <option>Failed</option>
+                            <option>Refunded</option>
+                        </select>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-slate-100 border-b border-slate-200 text-slate-600">
+                                <tr>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider">Transaction ID & Date</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider">Customer & Order</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider">Payment Mode Details</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider text-right">Amount</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider text-center">Status</th>
+                                    <th class="p-4 font-bold text-xs uppercase tracking-wider text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <!-- Trxn 1: UPI -->
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-4">
+                                        <p class="font-bold text-indigo-600 font-mono">TXN-8924419902</p>
+                                        <p class="text-xs text-slate-500 font-medium mt-0.5">Oct 4, 2026 • 10:14 AM</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-slate-800">Alexander Wright</p>
+                                        <p class="text-xs text-slate-500 font-medium mt-0.5">Order: <a href="#" class="text-indigo-600 hover:underline font-bold">#ORD-10992</a></p>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-slate-100 rounded border border-slate-200 flex items-center justify-center shadow-sm"><i class="fas fa-mobile-alt text-slate-600"></i></div>
+                                            <div>
+                                                <p class="font-bold text-slate-800 text-xs">UPI</p>
+                                                <p class="text-[10px] text-slate-500 font-mono mt-0.5">alexw@okicici</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-right font-black text-slate-800">$189.90</td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200"><i class="fas fa-check-circle mr-1"></i> Success</span>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <button class="text-slate-400 hover:text-indigo-600 transition" title="Download Receipt"><i class="fas fa-file-invoice text-lg"></i></button>
+                                    </td>
+                                </tr>
+
+                                <!-- Trxn 2: Credit Card -->
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-4">
+                                        <p class="font-bold text-indigo-600 font-mono">TXN-8924419885</p>
+                                        <p class="text-xs text-slate-500 font-medium mt-0.5">Oct 4, 2026 • 09:30 AM</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-slate-800">Sarah Jenkins</p>
+                                        <p class="text-xs text-slate-500 font-medium mt-0.5">Order: <a href="#" class="text-indigo-600 hover:underline font-bold">#ORD-10985</a></p>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-slate-100 rounded border border-slate-200 flex items-center justify-center shadow-sm"><i class="fab fa-cc-visa text-indigo-600 text-lg"></i></div>
+                                            <div>
+                                                <p class="font-bold text-slate-800 text-xs">Credit Card</p>
+                                                <p class="text-[10px] text-slate-500 font-mono mt-0.5">Visa ending in 4242</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-right font-black text-slate-800">$1,450.00</td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200"><i class="fas fa-check-circle mr-1"></i> Success</span>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <button class="text-slate-400 hover:text-indigo-600 transition" title="Download Receipt"><i class="fas fa-file-invoice text-lg"></i></button>
+                                    </td>
+                                </tr>
+
+                                <!-- Trxn 3: Netbanking -->
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-4">
+                                        <p class="font-bold text-indigo-600 font-mono">TXN-8924419750</p>
+                                        <p class="text-xs text-slate-500 font-medium mt-0.5">Oct 3, 2026 • 04:15 PM</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-slate-800">Michael Chen</p>
+                                        <p class="text-xs text-slate-500 font-medium mt-0.5">Order: <a href="#" class="text-indigo-600 hover:underline font-bold">#ORD-10972</a></p>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-slate-100 rounded border border-slate-200 flex items-center justify-center shadow-sm"><i class="fas fa-university text-slate-600"></i></div>
+                                            <div>
+                                                <p class="font-bold text-slate-800 text-xs">Netbanking</p>
+                                                <p class="text-[10px] text-slate-500 font-mono mt-0.5">Chase Bank (Ref: CHS891)</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-right font-black text-slate-800">$340.50</td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-rose-100 text-rose-700 px-2 py-1 rounded text-xs font-bold border border-rose-200"><i class="fas fa-times-circle mr-1"></i> Failed</span>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <button class="text-slate-400 hover:text-rose-600 transition" title="View Error Log"><i class="fas fa-exclamation-circle text-lg"></i></button>
+                                    </td>
+                                </tr>
+                                
+                                <!-- Trxn 4: COD -->
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-4">
+                                        <p class="font-bold text-indigo-600 font-mono">TXN-8924419712</p>
+                                        <p class="text-xs text-slate-500 font-medium mt-0.5">Oct 3, 2026 • 01:10 PM</p>
+                                    </td>
+                                    <td class="p-4">
+                                        <p class="font-bold text-slate-800">Emma Watson</p>
+                                        <p class="text-xs text-slate-500 font-medium mt-0.5">Order: <a href="#" class="text-indigo-600 hover:underline font-bold">#ORD-10962</a></p>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-slate-100 rounded border border-slate-200 flex items-center justify-center shadow-sm"><i class="fas fa-money-bill-wave text-emerald-600"></i></div>
+                                            <div>
+                                                <p class="font-bold text-slate-800 text-xs">Cash on Delivery</p>
+                                                <p class="text-[10px] text-slate-500 font-medium mt-0.5">Collected by Courier</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4 text-right font-black text-slate-800">$240.35</td>
+                                    <td class="p-4 text-center">
+                                        <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-bold border border-emerald-200"><i class="fas fa-check-circle mr-1"></i> Success</span>
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <button class="text-slate-400 hover:text-indigo-600 transition" title="Download Receipt"><i class="fas fa-file-invoice text-lg"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+                        <p class="text-xs text-slate-500 font-medium">Showing <span class="font-bold text-slate-800">1 to 4</span> of <span class="font-bold text-slate-800">1,240</span> transactions</p>
+                        <div class="flex gap-1">
+                            <button class="px-3 py-1 bg-white border border-slate-300 rounded text-sm text-slate-400 cursor-not-allowed font-bold">Previous</button>
+                            <button class="px-3 py-1 bg-indigo-600 border border-indigo-600 rounded text-sm text-white font-bold">1</button>
+                            <button class="px-3 py-1 bg-white border border-slate-300 rounded text-sm text-slate-600 hover:bg-slate-50 font-bold transition">2</button>
+                            <button class="px-3 py-1 bg-white border border-slate-300 rounded text-sm text-slate-600 hover:bg-slate-50 font-bold transition">Next</button>
+                        </div>
+                    </div>
+                </div>

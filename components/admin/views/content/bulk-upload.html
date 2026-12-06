@@ -1,0 +1,95 @@
+<div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Bulk Product Import</h2>
+                        <p class="text-sm text-slate-500 mt-1">Upload CSV or Excel files to add multiple products to your catalog instantly.</p>
+                    </div>
+                    <button class="px-4 py-2 bg-indigo-50 border border-indigo-200 text-indigo-700 rounded-lg text-sm font-bold shadow-sm hover:bg-indigo-100 transition flex items-center">
+                        <i class="fas fa-file-excel mr-2"></i> Download CSV Template
+                    </button>
+                </div>
+
+                <!-- Upload Zone -->
+                <div class="bg-white p-10 rounded-xl border border-slate-200 shadow-sm text-center mb-8">
+                    <div class="border-2 border-dashed border-indigo-200 bg-indigo-50/30 rounded-xl p-12 hover:bg-indigo-50/60 transition cursor-pointer mb-6">
+                        <div class="w-16 h-16 bg-white text-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
+                            <i class="fas fa-cloud-upload-alt text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">Drag and drop your file here</h3>
+                        <p class="text-sm text-slate-500">or click to browse from your computer (CSV, XLSX up to 10MB)</p>
+                    </div>
+                    
+                    <div class="flex justify-center gap-4">
+                        <select class="border border-slate-300 rounded-md px-4 py-2 text-sm shadow-sm outline-none focus:border-indigo-500">
+                            <option>If SKU exists: Update Product</option>
+                            <option>If SKU exists: Skip Row</option>
+                        </select>
+                        <button class="bg-indigo-600 text-white px-6 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-indigo-700 transition">
+                            <i class="fas fa-bolt mr-2"></i> Simulate Import
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Template Structure Guide -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm text-left">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Template Field Guide</h3>
+                    <p class="text-sm text-slate-500 mb-6">Ensure your uploaded file contains the exact column headers below to successfully map to the database. Required fields are marked with a <span class="text-rose-500 font-bold">*</span>.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Basic Info -->
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-sm mb-3 flex items-center"><i class="fas fa-info-circle text-indigo-500 w-5"></i> Basic Information</h4>
+                            <ul class="text-xs text-slate-600 space-y-2">
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">SKU</span> <span class="text-rose-500">*</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Product Title</span> <span class="text-rose-500">*</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Brand Name</span> <span class="text-rose-500">*</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Category</span> <span class="text-rose-500">*</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Product description</span> <span class="text-rose-500">*</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Bullet point 1</span> to <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 text-slate-800">5</span> <br><span class="text-[10px] text-slate-400 block mt-0.5">Key features/highlights for storefront</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Attributes -->
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-sm mb-3 flex items-center"><i class="fas fa-tags text-indigo-500 w-5"></i> Attributes</h4>
+                            <ul class="text-xs text-slate-600 space-y-2">
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Colour</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Material</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Size</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Variation</span> <br><span class="text-[10px] text-slate-400 block mt-0.5">E.g., 128GB vs 256GB</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Item form</span> <br><span class="text-[10px] text-slate-400 block mt-0.5">E.g., Liquid, Powder, Solid</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Flavour</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Physical Data -->
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-sm mb-3 flex items-center"><i class="fas fa-box text-indigo-500 w-5"></i> Physical Specs</h4>
+                            <ul class="text-xs text-slate-600 space-y-2">
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Item Dimension (LxWxH) CM</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Package Dimension (LxWxH) CM</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Product Weight (in KG)</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Pricing & Inv -->
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-sm mb-3 flex items-center"><i class="fas fa-dollar-sign text-indigo-500 w-5"></i> Pricing & Inventory</h4>
+                            <ul class="text-xs text-slate-600 space-y-2">
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">List Price (Selling Price)</span> <span class="text-rose-500">*</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">MRP</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Quantity</span> <span class="text-rose-500">*</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Compliance -->
+                        <div class="md:col-span-2 lg:col-span-1">
+                            <h4 class="font-bold text-slate-700 text-sm mb-3 flex items-center"><i class="fas fa-file-contract text-indigo-500 w-5"></i> Compliance</h4>
+                            <ul class="text-xs text-slate-600 space-y-2">
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">HSN Code</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Manufacturer Name</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Packer Name</span></li>
+                                <li><span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 border border-slate-200">Shelf Life</span> <br><span class="text-[10px] text-slate-400 block mt-0.5">(In case of food item approval or else ignore)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>

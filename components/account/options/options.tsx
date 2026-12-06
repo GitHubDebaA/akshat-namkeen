@@ -7,7 +7,7 @@ import { useAddressOptions } from "@/store/address/address";
 import { useCart } from "@/store/cart";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, User, LogOut, ChevronRight, Pencil } from "lucide-react";
+import { X, User, LogOut, ChevronRight, Pencil, LayoutDashboard, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -200,6 +200,27 @@ export default function AccountOptions() {
                                             );
                                         })}
                                     </div>
+
+                                    {session.user.role === "ADMIN" && (
+                                        <section className="border-t border-obsidian/10 pt-3">
+                                            <Link
+                                                href="/admin"
+                                                onClick={closeAccountOptions}
+                                                className="group block rounded-lg border border-obsidian/10 bg-obsidian/[0.035] px-3 py-2.5 transition-colors hover:bg-obsidian/[0.07]"
+                                            >
+                                                <div className="flex items-center gap-3">
+                                                    <LayoutDashboard className="h-5 w-5 shrink-0 text-obsidian" strokeWidth={1.8} />
+                                                    <span className="min-w-0 flex-1 text-sm font-semibold text-obsidian">
+                                                        Switch to Admin Console
+                                                    </span>
+                                                    <ArrowUpRight className="h-4 w-4 shrink-0 text-obsidian transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                                </div>
+                                                <p className="mt-1 pl-8 text-xs leading-4 text-obsidian/60">
+                                                    Only visible to authorized administrators.
+                                                </p>
+                                            </Link>
+                                        </section>
+                                    )}
                                 </>
                             ) : (
                                 // Not logged in UI

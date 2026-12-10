@@ -21,15 +21,12 @@ const items: NavItem[] = [
         { label: "Customer Insights", href: "/admin/customers/insights" },
         { label: "Customer Feedback", href: "/admin/customers/feedback" },
         { label: "Customer Journey", href: "/admin/customers/journey" },
-    ] },
+    ]},
     { label: "Categories", href: "/admin/categories", icon: Tags },
-    { label: "Products", href: "/admin/products", icon: Package, children: [
-        { label: "Product Workspace", href: "/admin/products" },
-        { label: "Add Product", href: "/admin/products/new" },
-        { label: "Bulk Upload", href: "/admin/products/import" },
-        { label: "Product Reviews", href: "/admin/products/reviews" },
-        { label: "Product Reports", href: "/admin/products/reports" },
-    ] },
+    { label: "Product", href: "/admin/products", icon: Package, children: [
+        { label: "Products", href: "/admin/products" },
+        { label: "Product Reviews", href: "/admin/products/reviews" }
+    ]},
     { label: "Collections", href: "/admin/collections", icon: Layers3 },
     { label: "Inventory", href: "/admin/inventory", icon: Warehouse, children: [
         { label: "Inventory Management", href: "/admin/inventory" },
@@ -58,10 +55,6 @@ export default function AdminSidebar({ user }: { user: AdminIdentity }) {
 
     return (
         <aside className="z-20 flex h-dvh w-64 shrink-0 flex-col bg-slate-900 text-white shadow-xl">
-            <div className="flex items-center gap-3 border-b border-slate-700 p-6">
-                <div className="flex h-8 w-8 items-center justify-center rounded bg-indigo-500 text-xl font-bold">N</div>
-                <h1 className="text-lg font-bold tracking-wider">NEXUS ADMIN</h1>
-            </div>
             <nav aria-label="Admin navigation" className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
                 {items.map((item) => {
                     const Icon = item.icon;

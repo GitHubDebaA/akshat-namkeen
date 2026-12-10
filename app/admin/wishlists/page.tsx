@@ -1,5 +1,5 @@
-import AdminEmptyState from "@/components/admin/shared/AdminEmptyState";
+import Wishlist from "@/components/admin/wishlists/listview/WishlistController";
 
 export default function WishlistsPage() {
-    return <AdminEmptyState title="Wishlist" description="Wishlist insights will be available here." />;
+    return <Wishlist />;
 }

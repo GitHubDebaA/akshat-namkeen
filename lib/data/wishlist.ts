@@ -57,3 +57,23 @@ export async function getWishlistedVariantIds(): Promise<string[]> {
 
     return wishlist?.items.map((item) => item.variantId) ?? [];
 }
+
+export async function getAllWishlistItems() {
+    return prisma.wishlistItem.findMany({
+        orderBy: {
+            createdAt: "desc",
+        },
+        include: {
+            wishlist: {
+                include: {
+                    user: true,
+                },
+            },
+            variant: {
+                include: {
+                    product: true,
+                },
+            },
+        },
+    });
+}

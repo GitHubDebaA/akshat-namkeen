@@ -1,6 +1,10 @@
 import { Prisma } from "@prisma/client";
 
-type PrismaWishlistItemWithProduct = Prisma.WishlistItemGetPayload<{
+// ============================================================
+// Prisma Payload Types
+// ============================================================
+
+export type PrismaWishlistItemWithProduct = Prisma.WishlistItemGetPayload<{
     include: {
         variant: {
             include: {
@@ -10,7 +14,7 @@ type PrismaWishlistItemWithProduct = Prisma.WishlistItemGetPayload<{
     };
 }>;
 
-type PrismaWishlistWithItems = Prisma.WishlistGetPayload<{
+export type PrismaWishlistWithItems = Prisma.WishlistGetPayload<{
     include: {
         items: {
             include: {
@@ -24,8 +28,33 @@ type PrismaWishlistWithItems = Prisma.WishlistGetPayload<{
     };
 }>;
 
-export type WishlistItemWithProduct = Omit<PrismaWishlistItemWithProduct, "variant"> & {
-    variant: Omit<PrismaWishlistItemWithProduct["variant"], "mrp" | "sellingPrice"> & {
+export type PrismaAdminWishlistItem = Prisma.WishlistItemGetPayload<{
+    include: {
+        wishlist: {
+            include: {
+                user: true;
+            };
+        };
+        variant: {
+            include: {
+                product: true;
+            };
+        };
+    };
+}>;
+
+// ============================================================
+// Mapped Application Types (Decimal -> number)
+// ============================================================
+
+export type WishlistItemWithProduct = Omit<
+    PrismaWishlistItemWithProduct,
+    "variant"
+> & {
+    variant: Omit<
+        PrismaWishlistItemWithProduct["variant"],
+        "mrp" | "sellingPrice"
+    > & {
         mrp: number;
         sellingPrice: number;
     };
@@ -33,4 +62,17 @@ export type WishlistItemWithProduct = Omit<PrismaWishlistItemWithProduct, "varia
 
 export type WishlistWithItems = Omit<PrismaWishlistWithItems, "items"> & {
     items: WishlistItemWithProduct[];
+};
+
+export type AdminWishlistItemWithProduct = Omit<
+    PrismaAdminWishlistItem,
+    "variant"
+> & {
+    variant: Omit<
+        PrismaAdminWishlistItem["variant"],
+        "mrp" | "sellingPrice"
+    > & {
+        mrp: number;
+        sellingPrice: number;
+    };
 };

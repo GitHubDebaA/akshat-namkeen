@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Bell, ChevronDown, LogOut, Search, Settings, User } from "lucide-react";
 import AdminUserAvatar from "@/components/admin/shared/AdminUserAvatar";
 
@@ -14,12 +14,20 @@ interface NotificationItem {
     type: "order" | "stock" | "refund";
 }
 
+const emptySubscribe = () => () => { };
+
 export default function AdminHeader({ user }: { user: AdminIdentity }) {
     const [query, setQuery] = useState<string>("");
     const [searchOpen, setSearchOpen] = useState<boolean>(false);
     const [notificationOpen, setNotificationOpen] = useState<boolean>(false);
     const [profileOpen, setProfileOpen] = useState<boolean>(false);
     const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+
+    const isMac = useSyncExternalStore(
+        emptySubscribe,
+        () => /Mac|iPhone|iPad|iPod/i.test(navigator.platform),
+        () => false // Server snapshot (prevents hydration mismatch)
+    );
 
     const isDark = true; // Replace with actual dark mode detection logic
     const searchContainerRef = useRef<HTMLDivElement | null>(null);
@@ -110,8 +118,15 @@ export default function AdminHeader({ user }: { user: AdminIdentity }) {
                 : "border-slate-200/80 bg-white/90 text-slate-900 shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
                 }`}
         >
-            {/* Left: Mobile Menu Button + Global Search */}
-            <div className="flex min-w-0 flex-1 items-center gap-3">
+            {/* Brand and global search */}
+            <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
+                <div className="flex shrink-0 items-center gap-2.5" aria-label="Nexus Admin">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EF4444] text-lg font-bold text-white shadow-sm shadow-red-950/30">A</span>
+                    <span className="hidden leading-tight sm:block">
+                        <span className="block text-sm font-bold tracking-[0.12em] text-[#FFFFF0] uppercase">Akshat Namkeen</span>
+                        <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-[#FFFFF0]/45">Admin Console</span>
+                    </span>
+                </div>
                 {/* Global Search Input with Live Quick-Results Popover */}
                 <div ref={searchContainerRef} className="group relative w-full max-w-md">
                     <Search
@@ -148,7 +163,7 @@ export default function AdminHeader({ user }: { user: AdminIdentity }) {
                             : "border-slate-200 bg-white text-slate-400 group-focus-within:border-[#EF4444]/40 group-focus-within:bg-red-50 group-focus-within:text-[#EF4444]"
                             }`}
                     >
-                        ⌘K
+                        {isMac ? "⌘ K" : "Ctrl K"}
                     </kbd>
 
                     {/* Live Quick-Results Popover */}
@@ -349,12 +364,6 @@ export default function AdminHeader({ user }: { user: AdminIdentity }) {
                     )}
                 </div>
 
-                {/* Vertical Divider */}
-                <div
-                    className={`hidden h-6 w-px sm:block ${isDark ? "bg-[#FFFFF0]/10" : "bg-slate-200"
-                        }`}
-                />
-
                 {/* Admin Profile Dropdown */}
                 <div ref={profileRef} className="relative">
                     <button
@@ -372,11 +381,7 @@ export default function AdminHeader({ user }: { user: AdminIdentity }) {
                             }`
                             }`}
                     >
-                        {/* Circular Avatar */}
-                        {/* <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#27272A] via-[#141417] to-[#EF4444] text-[11px] font-bold tracking-tight text-[#FFFFF0] ring-1 ring-[#FFFFF0]/20">
-                            {user.name}
-                        </span> */}
-                        <AdminUserAvatar name={user.name} image={user.image} size="small"/>
+                        <AdminUserAvatar name={user.name} image={user.image} size="small" />
                         <div className="hidden min-w-0 sm:block">
                             <div
                                 className={`max-w-36 truncate text-sm font-semibold leading-4 ${isDark ? "text-[#FFFFF0]" : "text-slate-800"

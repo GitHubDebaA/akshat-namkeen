@@ -1,5 +1,5 @@
-import ProductsWorkspace from "@/components/admin/products/ProductsWorkspace";
+import Products from "@/components/admin/products/listview/productController";
 
 export default function ProductsPage() {
-    return <ProductsWorkspace />;
+    return <Products />;
 }

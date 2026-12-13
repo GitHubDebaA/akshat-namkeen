@@ -19,7 +19,6 @@ import {
     type OrderTab,
 } from "./actions";
 import type { OrderStatus } from "@/types/order";
-import { formatPrice } from "@/lib/utils";
 
 const ORDER_STATUS_OPTIONS: RangeOption<OrderTab>[] = [
     { value: "ALL", label: "All Orders" },
@@ -32,6 +31,16 @@ const ORDER_STATUS_OPTIONS: RangeOption<OrderTab>[] = [
     { value: "DELIVERED", label: "All Delivered Orders" },
     { value: "CANCELLED", label: "All Cancelled Orders" },
 ];
+
+function formatAmount(value: number): string {
+    const safeValue = Number.isFinite(value) ? value : 0;
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    }).format(safeValue);
+}
 
 function escapeHtml(value: string) {
     return value.replace(/[&<>"']/g, (character) => {
@@ -79,7 +88,7 @@ function printPackingSlip(order: AdminOrder) {
     <footer><span>Payment: ${escapeHtml(
                 order.payment.method
             )} · ${escapeHtml(order.payment.status)}</span><b>Total ${escapeHtml(
-                formatPrice(order.total)
+                formatAmount(order.total)
             )}</b></footer>
   </article>`;
 
@@ -89,6 +98,34 @@ function printPackingSlip(order: AdminOrder) {
     printWindow.document.close();
     printWindow.focus();
     window.setTimeout(() => printWindow.print(), 300);
+}
+
+function adjustSummaryForTransition(
+    summary: OrdersPayload["summary"],
+    prevStatus: OrderStatus,
+    nextStatus: OrderStatus
+): OrdersPayload["summary"] {
+    const isPending = (s: OrderStatus) => s === "PROCESSING" || s === "CONFIRMED";
+    const isTransit = (s: OrderStatus) =>
+        s === "PACKED" || s === "SHIPPED" || s === "OUT_FOR_DELIVERY";
+
+    return {
+        ...summary,
+        pending:
+            summary.pending -
+            (isPending(prevStatus) ? 1 : 0) +
+            (isPending(nextStatus) ? 1 : 0),
+        processing:
+            summary.processing -
+            (isTransit(prevStatus) ? 1 : 0) +
+            (isTransit(nextStatus) ? 1 : 0),
+        delivered:
+            summary.delivered -
+            (prevStatus === "DELIVERED" ? 1 : 0) +
+            (nextStatus === "DELIVERED" ? 1 : 0),
+        cancelledThisMonth:
+            summary.cancelledThisMonth + (nextStatus === "CANCELLED" ? 1 : 0),
+    };
 }
 
 export default function OrdersHelper({
@@ -102,6 +139,9 @@ export default function OrdersHelper({
     const [query, setQuery] = useState("");
     const [search, setSearch] = useState("");
     const [page, setPage] = useState(1);
+    const [updatingOrderIds, setUpdatingOrderIds] = useState<Set<string>>(
+        () => new Set()
+    );
 
     const [sortConfig, setSortConfig] = useState<OrderSortConfig>({
         key: "createdAt",
@@ -111,6 +151,7 @@ export default function OrdersHelper({
     const [isPending, startTransition] = useTransition();
     const [loadError, setLoadError] = useState<string | null>(null);
     const skipInitialFetch = useRef(true);
+    const fetchSequence = useRef(0);
 
     useEffect(() => {
         const timer = window.setTimeout(() => {
@@ -121,6 +162,7 @@ export default function OrdersHelper({
     }, [query]);
 
     const refreshOrders = useCallback(() => {
+        const seq = ++fetchSequence.current;
         startTransition(async () => {
             try {
                 const result = await loadOrders({
@@ -128,13 +170,17 @@ export default function OrdersHelper({
                     search,
                     page,
                 });
-                setPayload(result);
-                setLoadError(null);
+                if (seq === fetchSequence.current) {
+                    setPayload(result);
+                    setLoadError(null);
+                }
             } catch (error) {
-                const message =
-                    error instanceof Error ? error.message : "Unable to load orders.";
-                setLoadError(message);
-                toast.error(message);
+                if (seq === fetchSequence.current) {
+                    const message =
+                        error instanceof Error ? error.message : "Unable to load orders.";
+                    setLoadError(message);
+                    toast.error(message);
+                }
             }
         });
     }, [tab, search, page]);
@@ -164,22 +210,60 @@ export default function OrdersHelper({
 
     const handleQuickStatusChange = useCallback(
         async (order: AdminOrder, nextStatus: OrderStatus) => {
+            // Prevent duplicate concurrent requests on the same row
+            if (updatingOrderIds.has(order.id)) return;
+
+            setUpdatingOrderIds((prev) => {
+                const next = new Set(prev);
+                next.add(order.id);
+                return next;
+            });
+
             try {
                 await updateOrderAction({
                     orderId: order.id,
                     status: nextStatus,
                 });
+
+                // Update only the affected row & KPI counters locally to avoid
+                // full-table re-fetch race conditions when updating multiple orders concurrently
+                setPayload((prev) => {
+                    const updatedOrders = prev.orders
+                        .map((o) => (o.id === order.id ? { ...o, status: nextStatus } : o))
+                        .filter((o) => {
+                            if (tab === "ALL") return true;
+                            if (tab === "PENDING")
+                                return o.status === "PROCESSING" || o.status === "CONFIRMED";
+                            return o.status === tab;
+                        });
+
+                    return {
+                        ...prev,
+                        orders: updatedOrders,
+                        summary: adjustSummaryForTransition(
+                            prev.summary,
+                            order.status,
+                            nextStatus
+                        ),
+                    };
+                });
+
                 toast.success(
                     `Order #${order.orderNumber} marked as ${statusLabels[nextStatus]}.`
                 );
-                refreshOrders();
             } catch (error) {
                 toast.error(
                     error instanceof Error ? error.message : "Unable to update order."
                 );
+            } finally {
+                setUpdatingOrderIds((prev) => {
+                    const next = new Set(prev);
+                    next.delete(order.id);
+                    return next;
+                });
             }
         },
-        [refreshOrders]
+        [updatingOrderIds, tab]
     );
 
     const handleCopyOrderNumber = useCallback((orderNumber: string) => {
@@ -191,6 +275,7 @@ export default function OrdersHelper({
         () =>
             getOrderColumns({
                 sortConfig,
+                updatingOrderIds,
                 onSort: toggleSort,
                 onViewOrder: handleViewOrder,
                 onQuickStatusChange: handleQuickStatusChange,
@@ -199,6 +284,7 @@ export default function OrdersHelper({
             }),
         [
             sortConfig,
+            updatingOrderIds,
             toggleSort,
             handleViewOrder,
             handleQuickStatusChange,

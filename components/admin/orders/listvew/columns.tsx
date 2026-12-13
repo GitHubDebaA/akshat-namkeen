@@ -12,6 +12,7 @@ import {
     Copy,
     CreditCard,
     Eye,
+    Loader2,
     Mail,
     MoreHorizontal,
     Package,
@@ -97,18 +98,23 @@ function StatusBadge({
     label,
     toneClass,
     title,
+    spinning = false,
 }: {
     icon: LucideIcon;
     label: string;
     toneClass: string;
     title?: string;
+    spinning?: boolean;
 }) {
     return (
         <span
             title={title ?? label}
             className={`inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold leading-none ${toneClass}`}
         >
-            <Icon className="size-3 shrink-0" aria-hidden="true" />
+            <Icon
+                className={`size-3 shrink-0 ${spinning ? "animate-spin" : ""}`}
+                aria-hidden="true"
+            />
             <span className="truncate">{label}</span>
         </span>
     );
@@ -202,6 +208,7 @@ function displayDate(value: string) {
 
 export function getOrderColumns({
     sortConfig,
+    updatingOrderIds,
     onSort,
     onViewOrder,
     onQuickStatusChange,
@@ -209,6 +216,7 @@ export function getOrderColumns({
     onCopyOrderNumber,
 }: {
     sortConfig: OrderSortConfig;
+    updatingOrderIds: Set<string>;
     onSort: (key: OrderSortKey) => void;
     onViewOrder: (order: AdminOrder) => void;
     onQuickStatusChange: (order: AdminOrder, nextStatus: OrderStatus) => void;
@@ -245,48 +253,55 @@ export function getOrderColumns({
                     {renderSortIcon("orderNumber")}
                 </div>
             ),
-            cell: (order) => (
-                <div className="min-w-0">
-                    <p
-                        title={`#${order.orderNumber}`}
-                        className="truncate text-sm font-black leading-tight text-project_primary"
-                    >
-                        #{order.orderNumber}
-                    </p>
-                    <p className="mt-0.5 truncate text-[11px] leading-tight tabular-nums text-obsidian/50">
-                        {displayDate(order.createdAt)}
-                    </p>
-                </div>
-            ),
+            cell: (order) => {
+                const isUpdating = updatingOrderIds.has(order.id);
+                return (
+                    <div className={`min-w-0 transition-opacity ${isUpdating ? "opacity-55" : ""}`}>
+                        <p
+                            title={`#${order.orderNumber}`}
+                            className="truncate text-sm font-black leading-tight text-project_primary"
+                        >
+                            #{order.orderNumber}
+                        </p>
+                        <p className="mt-0.5 truncate text-[11px] leading-tight tabular-nums text-obsidian/50">
+                            {displayDate(order.createdAt)}
+                        </p>
+                    </div>
+                );
+            },
         },
         {
             id: "customer",
             header: "Customer",
-            size: 200,
-            cell: (order) => (
-                <div className="min-w-0">
-                    <p
-                        title={order.customer.name}
-                        className="truncate text-sm font-bold leading-tight text-obsidian"
-                    >
-                        {order.customer.name}
-                    </p>
-                    <p
-                        title={order.customer.email}
-                        className="mt-0.5 inline-flex max-w-full items-center truncate text-[11px] leading-tight text-obsidian/50"
-                    >
-                        <Mail className="mr-1 inline h-3 w-3 shrink-0" aria-hidden="true" />
-                        <span className="truncate">{order.customer.email}</span>
-                    </p>
-                </div>
-            ),
+            size: 215,
+            cell: (order) => {
+                const isUpdating = updatingOrderIds.has(order.id);
+                return (
+                    <div className={`min-w-0 transition-opacity ${isUpdating ? "opacity-55" : ""}`}>
+                        <p
+                            title={order.customer.name}
+                            className="truncate text-sm font-bold leading-tight text-obsidian"
+                        >
+                            {order.customer.name}
+                        </p>
+                        <p
+                            title={order.customer.email}
+                            className="mt-0.5 inline-flex max-w-full items-center truncate text-[11px] leading-tight text-obsidian/50"
+                        >
+                            <Mail className="mr-1 inline h-3 w-3 shrink-0" aria-hidden="true" />
+                            <span className="truncate">{order.customer.email}</span>
+                        </p>
+                    </div>
+                );
+            },
         },
         {
             id: "items",
             header: "Items Summary",
-            size: 300,
+            size: 295,
             cellClassName: "overflow-visible",
             cell: (order) => {
+                const isUpdating = updatingOrderIds.has(order.id);
                 const firstItem = order.items[0];
                 const remaining = Math.max(0, order.items.length - 1);
 
@@ -314,7 +329,10 @@ export function getOrderColumns({
                             : 0;
 
                 return (
-                    <div className="flex min-w-0 items-center gap-2.5">
+                    <div
+                        className={`flex min-w-0 items-center gap-2.5 transition-opacity ${isUpdating ? "opacity-55" : ""
+                            }`}
+                    >
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-obsidian/15 bg-ivory/60 text-[10px] font-bold text-obsidian/70">
                             {firstItem?.productName.slice(0, 2).toUpperCase() ?? "—"}
                         </span>
@@ -448,7 +466,7 @@ export function getOrderColumns({
         },
         {
             id: "total",
-            size: 150,
+            size: 130,
             headerClassName: "text-right",
             cellClassName: "text-right font-black tabular-nums text-obsidian",
             header: (
@@ -461,7 +479,14 @@ export function getOrderColumns({
                     {renderSortIcon("total")}
                 </button>
             ),
-            cell: (order) => formatAmount(order.total),
+            cell: (order) => {
+                const isUpdating = updatingOrderIds.has(order.id);
+                return (
+                    <span className={isUpdating ? "opacity-55" : ""}>
+                        {formatAmount(order.total)}
+                    </span>
+                );
+            },
         },
         {
             id: "payment",
@@ -470,13 +495,16 @@ export function getOrderColumns({
             headerClassName: "text-left",
             cellClassName: "text-left",
             cell: (order) => {
+                const isUpdating = updatingOrderIds.has(order.id);
                 const paymentBadge = getPaymentBadgeConfig(order.payment);
                 return (
-                    <StatusBadge
-                        icon={paymentBadge.icon}
-                        label={paymentBadge.label}
-                        toneClass={paymentBadge.tone}
-                    />
+                    <div className={isUpdating ? "opacity-55" : ""}>
+                        <StatusBadge
+                            icon={paymentBadge.icon}
+                            label={paymentBadge.label}
+                            toneClass={paymentBadge.tone}
+                        />
+                    </div>
                 );
             },
         },
@@ -487,6 +515,18 @@ export function getOrderColumns({
             headerClassName: "text-left",
             cellClassName: "text-left",
             cell: (order) => {
+                const isUpdating = updatingOrderIds.has(order.id);
+                if (isUpdating) {
+                    return (
+                        <StatusBadge
+                            icon={Loader2}
+                            label="Updating..."
+                            toneClass="border-obsidian/20 bg-ivory text-obsidian"
+                            spinning
+                        />
+                    );
+                }
+
                 const statusBadge = getOrderStatusConfig(order.status);
                 return (
                     <StatusBadge
@@ -504,7 +544,21 @@ export function getOrderColumns({
             headerClassName: "text-right",
             cellClassName: "text-right overflow-visible",
             cell: (order) => {
+                const isUpdating = updatingOrderIds.has(order.id);
                 const nextStatuses = allowedNextStatus[order.status];
+
+                if (isUpdating) {
+                    return (
+                        <button
+                            type="button"
+                            disabled
+                            aria-label={`Updating order ${order.orderNumber}`}
+                            className="inline-flex h-7 w-7 cursor-not-allowed items-center justify-center rounded-md border border-obsidian/15 bg-ivory/60 text-obsidian/50"
+                        >
+                            <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                        </button>
+                    );
+                }
 
                 return (
                     <DropdownMenu>

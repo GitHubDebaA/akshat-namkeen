@@ -209,6 +209,8 @@ function displayDate(value: string) {
 export function getOrderColumns({
     sortConfig,
     updatingOrderIds,
+    openSummaryOrderId,
+    onSummaryOpenChange,
     onSort,
     onViewOrder,
     onQuickStatusChange,
@@ -217,6 +219,8 @@ export function getOrderColumns({
 }: {
     sortConfig: OrderSortConfig;
     updatingOrderIds: Set<string>;
+    openSummaryOrderId: string | null;
+    onSummaryOpenChange: (orderId: string | null) => void;
     onSort: (key: OrderSortKey) => void;
     onViewOrder: (order: AdminOrder) => void;
     onQuickStatusChange: (order: AdminOrder, nextStatus: OrderStatus) => void;
@@ -366,7 +370,12 @@ export function getOrderColumns({
                                 )}
 
                                 {order.items.length > 0 && (
-                                    <DropdownMenu>
+                                    <DropdownMenu
+                                        open={openSummaryOrderId === order.id}
+                                        onOpenChange={(open) =>
+                                            onSummaryOpenChange(open ? order.id : null)
+                                        }
+                                    >
                                         <DropdownMenuTrigger
                                             render={
                                                 <button
@@ -540,7 +549,7 @@ export function getOrderColumns({
         {
             id: "actions",
             header: "Action",
-            size: 100,
+            size: 70,
             headerClassName: "text-right",
             cellClassName: "text-right overflow-visible",
             cell: (order) => {

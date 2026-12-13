@@ -19,6 +19,7 @@ import {
     type OrderTab,
 } from "./actions";
 import type { OrderStatus } from "@/types/order";
+import { cn } from "@/lib/utils";
 
 const ORDER_STATUS_OPTIONS: RangeOption<OrderTab>[] = [
     { value: "ALL", label: "All Orders" },
@@ -142,6 +143,9 @@ export default function OrdersHelper({
     const [updatingOrderIds, setUpdatingOrderIds] = useState<Set<string>>(
         () => new Set()
     );
+    const [openSummaryOrderId, setOpenSummaryOrderId] = useState<string | null>(
+        null
+    );
 
     const [sortConfig, setSortConfig] = useState<OrderSortConfig>({
         key: "createdAt",
@@ -210,7 +214,6 @@ export default function OrdersHelper({
 
     const handleQuickStatusChange = useCallback(
         async (order: AdminOrder, nextStatus: OrderStatus) => {
-            // Prevent duplicate concurrent requests on the same row
             if (updatingOrderIds.has(order.id)) return;
 
             setUpdatingOrderIds((prev) => {
@@ -225,8 +228,6 @@ export default function OrdersHelper({
                     status: nextStatus,
                 });
 
-                // Update only the affected row & KPI counters locally to avoid
-                // full-table re-fetch race conditions when updating multiple orders concurrently
                 setPayload((prev) => {
                     const updatedOrders = prev.orders
                         .map((o) => (o.id === order.id ? { ...o, status: nextStatus } : o))
@@ -276,6 +277,8 @@ export default function OrdersHelper({
             getOrderColumns({
                 sortConfig,
                 updatingOrderIds,
+                openSummaryOrderId,
+                onSummaryOpenChange: setOpenSummaryOrderId,
                 onSort: toggleSort,
                 onViewOrder: handleViewOrder,
                 onQuickStatusChange: handleQuickStatusChange,
@@ -285,6 +288,7 @@ export default function OrdersHelper({
         [
             sortConfig,
             updatingOrderIds,
+            openSummaryOrderId,
             toggleSort,
             handleViewOrder,
             handleQuickStatusChange,
@@ -373,6 +377,11 @@ export default function OrdersHelper({
                 getRowId={(order) => order.id}
                 isLoading={isPending}
                 minTableWidth="min-w-[1190px]"
+                className={cn(
+                    "transition-all duration-200",
+                    openSummaryOrderId &&
+                    "pointer-events-none select-none blur-[2px] opacity-65"
+                )}
                 emptyMessage={
                     loadError
                         ? "Orders could not be loaded."

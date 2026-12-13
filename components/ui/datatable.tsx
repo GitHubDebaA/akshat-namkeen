@@ -35,7 +35,9 @@ export interface DataTableProps<TData> {
     getRowId?: (row: TData, index: number) => string;
     onRowClick?: (row: TData) => void;
     pagination?: DataTablePaginationProps;
+    isLoading?: boolean;
     emptyMessage?: string;
+    minTableWidth?: string;
     className?: string;
 }
 
@@ -45,7 +47,9 @@ export function DataTable<TData>({
     getRowId,
     onRowClick,
     pagination,
+    isLoading = false,
     emptyMessage = "No records found.",
+    minTableWidth = "min-w-[1000px]",
     className,
 }: DataTableProps<TData>) {
     const totalPages = pagination
@@ -53,9 +57,9 @@ export function DataTable<TData>({
         : 1;
 
     return (
-        <div className={cn("w-full bg-background", className)}>
+        <div className={cn("w-full bg-white", className)}>
             <div className="overflow-x-auto border-b border-obsidian/10">
-                <Table className="w-full table-fixed border-collapse">
+                <Table className={cn("w-full table-fixed border-collapse", minTableWidth)}>
                     <TableHeader className="bg-ivory/60">
                         <TableRow className="border-b border-obsidian/10 hover:bg-transparent">
                             {columns.map((col) => (
@@ -73,7 +77,12 @@ export function DataTable<TData>({
                         </TableRow>
                     </TableHeader>
 
-                    <TableBody className="divide-y divide-obsidian/10">
+                    <TableBody
+                        className={cn(
+                            "divide-y divide-obsidian/10 transition-opacity",
+                            isLoading && "opacity-60"
+                        )}
+                    >
                         {data.length > 0 ? (
                             data.map((row, rowIndex) => {
                                 const key = getRowId ? getRowId(row, rowIndex) : String(rowIndex);
@@ -91,7 +100,7 @@ export function DataTable<TData>({
                                             <TableCell
                                                 key={col.id}
                                                 className={cn(
-                                                    "truncate px-4 py-3.5 text-sm text-obsidian sm:px-6",
+                                                    "truncate px-4 py-3 text-sm text-obsidian sm:px-6",
                                                     col.cellClassName
                                                 )}
                                             >
@@ -115,19 +124,19 @@ export function DataTable<TData>({
                 </Table>
             </div>
 
-            {/* Consistent Pagination Bar */}
             {pagination && pagination.total > 0 && (
                 <div className="flex items-center justify-between px-4 py-3 text-xs text-obsidian/60 sm:px-6">
                     <div className="tabular-nums">
                         Page{" "}
                         <span className="font-semibold text-obsidian">{pagination.page}</span>{" "}
-                        of <span className="font-semibold text-obsidian">{totalPages}</span>
+                        of <span className="font-semibold text-obsidian">{totalPages}</span>{" "}
+                        ({pagination.total.toLocaleString()} records)
                     </div>
 
                     <div className="flex items-center gap-2">
                         <button
                             type="button"
-                            disabled={pagination.page <= 1}
+                            disabled={pagination.page <= 1 || isLoading}
                             onClick={() => pagination.onPageChange(pagination.page - 1)}
                             className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-obsidian/15 bg-white px-2.5 font-medium text-obsidian transition-colors hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-40"
                         >
@@ -136,7 +145,7 @@ export function DataTable<TData>({
                         </button>
                         <button
                             type="button"
-                            disabled={pagination.page >= totalPages}
+                            disabled={pagination.page >= totalPages || isLoading}
                             onClick={() => pagination.onPageChange(pagination.page + 1)}
                             className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-obsidian/15 bg-white px-2.5 font-medium text-obsidian transition-colors hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-40"
                         >

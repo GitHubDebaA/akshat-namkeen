@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import { Prisma } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { signUpSchema } from "@/lib/auth-schema";
-import { sendSignupVerificationEmail } from "@/lib/mailer";
+import { sendSignupVerificationEmail } from "@/lib/mailer/signup/mailer";
 
 const CODE_TTL_MS = 10 * 60 * 1000;
 const RESEND_WAIT_MS = 60 * 1000;

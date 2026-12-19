@@ -6,6 +6,7 @@ import { getAdminSession } from "@/lib/admin";
 import { mapOrder } from "@/lib/mappers/order";
 import prisma from "@/lib/prisma";
 import type { Order, OrderStatus } from "@/types/order";
+import { sendOrderStatusUpdateEmail } from "@/lib/mailer/order/orders";
 
 export type AdminOrder = Order & {
     customer: { name: string; email: string };
@@ -250,50 +251,54 @@ export async function updateOrderAction(input: z.infer<typeof updateSchema>) {
         throw new Error("Order not found.");
     }
 
-    if (
-        status &&
-        status !== current.status &&
-        !transitions[current.status].includes(status)
-    ) {
-        throw new Error(
-            `An order cannot move from ${current.status} to ${status}.`
-        );
+    if (status && status !== current.status && !transitions[current.status].includes(status)) {
+        throw new Error(`An order cannot move from ${current.status} to ${status}.`);
     }
 
-    await prisma.$transaction(async (transaction) => {
-        await transaction.order.update({
+    const statusChanged = Boolean(status && status !== current.status);
+
+    const updatedOrder = await prisma.$transaction(async (transaction) => {
+        const order = await transaction.order.update({
             where: { id: orderId },
             data: {
                 ...(status ? { status } : {}),
                 ...(paymentStatus ? { paymentStatus } : {}),
-                ...(courierName !== undefined
-                    ? { courierName: courierName || null }
-                    : {}),
-                ...(trackingNumber !== undefined
-                    ? { trackingNumber: trackingNumber || null }
-                    : {}),
-                ...(estimatedDelivery !== undefined
-                    ? {
-                        estimatedDelivery: estimatedDelivery
-                            ? new Date(`${estimatedDelivery}T00:00:00.000Z`)
-                            : null,
-                    }
-                    : {}),
+                ...(courierName !== undefined ? { courierName: courierName || null } : {}),
+                ...(trackingNumber !== undefined ? { trackingNumber: trackingNumber || null } : {}),
+                ...(estimatedDelivery !== undefined ? { estimatedDelivery: estimatedDelivery ? new Date(`${estimatedDelivery}T00:00:00.000Z`) : null, } : {}),
+            },
+            include: {
+                address: true,
+                items: true,
+                statusHistory: { orderBy: { createdAt: "asc" } },
+                user: { select: { name: true, email: true } },
             },
         });
 
-        if (status && status !== current.status) {
+        if (statusChanged && status) {
             await transaction.orderEvent.create({
                 data: {
                     orderId,
                     status,
-                    description: `Order status updated to ${status
-                        .toLowerCase()
-                        .replaceAll("_", " ")}.`,
+                    description: `Order status updated to ${status.toLowerCase().replaceAll("_", " ")}.`,
                 },
             });
         }
+        return order;
     });
+
+    if (statusChanged && status) {
+        await sendOrderStatusUpdateEmail(
+            {
+                ...mapOrder(updatedOrder),
+                customer: {
+                    name: updatedOrder.user.name?.trim() || updatedOrder.address.fullName,
+                    email: updatedOrder.user.email,
+                },
+            },
+            status
+        );
+    }
 
     return { success: true };
 }

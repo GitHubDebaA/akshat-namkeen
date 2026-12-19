@@ -1,5 +1,5 @@
 import prisma from "@/lib/prisma";
-import { sendOTPEmail } from "@/lib/mailer";
+import { sendOTPEmail } from "@/lib/mailer/signup/mailer";
 import { randomInt } from "crypto";
 import bcrypt from "bcrypt";
 

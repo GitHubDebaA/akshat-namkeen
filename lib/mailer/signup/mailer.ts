@@ -10,13 +10,13 @@ function createTransporter() {
     });
 }
 
-    export const sendOTPEmail = async (to: string, otp: string) => {
-        const transporter = createTransporter();
-        await transporter.sendMail({
-            from: `"Akshat Namkeen" <${process.env.EMAIL_USER}>`,
-            to,
-            subject: "Password Reset OTP",
-            html: `
+export const sendOTPEmail = async (to: string, otp: string) => {
+    const transporter = createTransporter();
+    await transporter.sendMail({
+        from: `"Akshat Namkeen" <${process.env.EMAIL_USER}>`,
+        to,
+        subject: "Password Reset OTP",
+        html: `
             <div style="font-family: Arial, sans-serif;">
                 <h2>Password Reset Request</h2>
                 <p>Your OTP for password reset is:</p>
@@ -26,16 +26,16 @@ function createTransporter() {
                 <p>If you didn’t request this, please ignore this email.</p>
             </div>
         `,
-        });
-    };
+    });
+};
 
-    export const sendSignupVerificationEmail = async (to: string, otp: string) => {
-        const transporter = createTransporter();
-        await transporter.sendMail({
-            from: `"Akshat Namkeen" <${process.env.EMAIL_USER}>`,
-            to,
-            subject: "Verify your Akshat Namkeen account",
-            html: `
+export const sendSignupVerificationEmail = async (to: string, otp: string) => {
+    const transporter = createTransporter();
+    await transporter.sendMail({
+        from: `"Akshat Namkeen" <${process.env.EMAIL_USER}>`,
+        to,
+        subject: "Verify your Akshat Namkeen account",
+        html: `
                 <div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;padding:28px;color:#1f2937;">
                     <div style="background:#b91c1c;color:#fff;padding:18px 22px;border-radius:12px;text-align:center;">
                         <h1 style="margin:0;font-size:22px;">Akshat Namkeen</h1>
@@ -46,16 +46,16 @@ function createTransporter() {
                     <p>This code expires in 10 minutes. If you didn’t start creating an account, you can ignore this email.</p>
                 </div>
             `,
-        });
-    };
+    });
+};
 
-    export const sendWelcomeEmail = async (to: string, name: string) => {
-        const transporter = createTransporter();
-        await transporter.sendMail({
-            from: `"Akshat Namkeen" <${process.env.EMAIL_USER}>`,
-            to,
-            subject: "Welcome to Akshat Namkeen",
-            html: `
+export const sendWelcomeEmail = async (to: string, name: string) => {
+    const transporter = createTransporter();
+    await transporter.sendMail({
+        from: `"Akshat Namkeen" <${process.env.EMAIL_USER}>`,
+        to,
+        subject: "Welcome to Akshat Namkeen",
+        html: `
             <!DOCTYPE html>
             <html>
 <body style="margin:0;padding:0;background:#f5f5f5;font-family:Arial,sans-serif;">
@@ -129,5 +129,5 @@ You're receiving this email because you created an account.
 </body>
 </html>
         `,
-        });
-    };
+    });
+};

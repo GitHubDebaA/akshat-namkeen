@@ -4,7 +4,7 @@ dotenv.config({
     path: ".env.local",
 });
 
-import { sendWelcomeEmail, sendOTPEmail } from "../lib/mailer";
+import { sendWelcomeEmail, sendOTPEmail } from "../lib/mailer/signup/mailer";
 
 async function main() {
     // await sendOTPEmail("akshat_jain2@whirlpool.in", "12345");

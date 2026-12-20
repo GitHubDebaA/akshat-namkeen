@@ -100,12 +100,29 @@ model CustomerActivityEvent {
 }
 
 model Banner {
-  id        String     @id
-  image     String
-  title     String?
-  type      BannerType @default(HOME)
-  isActive  Boolean    @default(true)
-  createdAt DateTime   @default(now())
+  id          String     @id @default(cuid())
+  image       String     // Desktop / default banner image (e.g., 1600×520)
+  mobileImage String?    // Optional mobile-optimized crop (e.g., 800×500)
+  title       String?    // Alt text & optional overlay heading
+  subtitle    String?    // Optional promo line
+  ctaLabel    String?    // Optional button text (e.g., "Shop Now")
+  href        String?    // Target link (e.g., "/products", "/category/bhujia")
+  sortOrder   Int        @default(0)
+  type        BannerType @default(HOME)
+  isActive    Boolean    @default(true)
+  startsAt    DateTime?  // Optional scheduled start
+  endsAt      DateTime?  // Optional scheduled expiry
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+enum BannerType {
+  HOME
+  OFFER
+  FESTIVAL
+  PROMOTION
 }
 
 model PasswordResetToken {
@@ -237,13 +254,6 @@ model CollectionItem {
   variant       ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
 
   @@unique([collectionId, variantId])
-}
-
-enum BannerType {
-  HOME
-  OFFER
-  FESTIVAL
-  PROMOTION
 }
 
 model Address {

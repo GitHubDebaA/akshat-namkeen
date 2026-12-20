@@ -42,10 +42,7 @@ export default async function Home() {
     const hasBanners = banners.length > 0;
 
     return (
-        <div
-            className={`mb-12 space-y-10 overflow-x-clip sm:space-y-14 md:mb-20 md:space-y-16 ${hasBanners ? "" : "pt-6"
-                }`}
-        >
+        <div className={`mb-12 space-y-10 overflow-x-clip sm:space-y-14 md:mb-20 md:space-y-16 ${hasBanners ? "" : "pt-6"}`}>
             {/* Hero — flush under navbar when active; omitted when empty */}
             {hasBanners && (
                 <section aria-label="Featured promotions" className="overflow-hidden">

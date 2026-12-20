@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-    BarChart3, ChevronDown, FileText, Heart, Home, Layers3, Package, Tags,
-    Users, Wallet, Warehouse, ShoppingCart, type LucideIcon,
+    BarChart3, ChevronDown, FileText, Heart, Home, Image as ImageIcon, Layers3,
+    Package, Tags, Users, Wallet, Warehouse, ShoppingCart, type LucideIcon,
 } from "lucide-react";
 import AdminUserAvatar from "@/components/admin/shared/AdminUserAvatar";
 import AdminExitButton from "@/components/admin/shared/AdminExitButton";
@@ -16,35 +16,46 @@ type NavItem = { label: string; href: string; icon: LucideIcon; children?: Child
 
 const items: NavItem[] = [
     { label: "Home", href: "/admin", icon: Home },
-    { label: "Customer", href: "/admin/customers", icon: Users, children: [
-        { label: "Customers", href: "/admin/customers" },
-        { label: "Customer Insights", href: "/admin/customers/insights" },
-        { label: "Customer Feedback", href: "/admin/customers/feedback" },
-        { label: "Customer Journey", href: "/admin/customers/journey" },
-    ]},
+    { label: "Banners", href: "/admin/banners", icon: ImageIcon },
+    {
+        label: "Customer", href: "/admin/customers", icon: Users, children: [
+            { label: "Customers", href: "/admin/customers" },
+            { label: "Customer Insights", href: "/admin/customers/insights" },
+            { label: "Customer Feedback", href: "/admin/customers/feedback" },
+            { label: "Customer Journey", href: "/admin/customers/journey" },
+        ]
+    },
     { label: "Categories", href: "/admin/categories", icon: Tags },
-    { label: "Product", href: "/admin/products", icon: Package, children: [
-        { label: "Products", href: "/admin/products" },
-        { label: "Product Reviews", href: "/admin/products/reviews" }
-    ]},
+    {
+        label: "Product", href: "/admin/products", icon: Package, children: [
+            { label: "Products", href: "/admin/products" },
+            { label: "Product Reviews", href: "/admin/products/reviews" }
+        ]
+    },
     { label: "Collections", href: "/admin/collections", icon: Layers3 },
-    { label: "Inventory", href: "/admin/inventory", icon: Warehouse, children: [
-        { label: "Inventory Management", href: "/admin/inventory" },
-        { label: "Inventory Reports", href: "/admin/inventory/reports" },
-    ] },
-    { label: "Order", href: "/admin/orders", icon: ShoppingCart, children: [
-        { label: "Orders", href: "/admin/orders" },
-        { label: "Returns", href: "/admin/orders/returns" },
-        // { label: "Order Reports", href: "/admin/orders/reports" },
-        // { label: "Live Order Management", href: "/admin/orders/manage" },
-    ] },
+    {
+        label: "Inventory", href: "/admin/inventory", icon: Warehouse, children: [
+            { label: "Inventory Management", href: "/admin/inventory" },
+            { label: "Inventory Reports", href: "/admin/inventory/reports" },
+        ]
+    },
+    {
+        label: "Order", href: "/admin/orders", icon: ShoppingCart, children: [
+            { label: "Orders", href: "/admin/orders" },
+            { label: "Returns", href: "/admin/orders/returns" },
+            // { label: "Order Reports", href: "/admin/orders/reports" },
+            // { label: "Live Order Management", href: "/admin/orders/manage" },
+        ]
+    },
     { label: "Wishlist", href: "/admin/wishlists", icon: Heart },
-    { label: "Finance", href: "/admin/finance", icon: Wallet, children: [
-        { label: "Payments", href: "/admin/finance" },
-        { label: "Taxes (GST)", href: "/admin/finance/taxes" },
-        { label: "Profit Analysis", href: "/admin/finance/profit-analysis" },
-        { label: "Finance Reports", href: "/admin/finance/reports" },
-    ] },
+    {
+        label: "Finance", href: "/admin/finance", icon: Wallet, children: [
+            { label: "Payments", href: "/admin/finance" },
+            { label: "Taxes (GST)", href: "/admin/finance/taxes" },
+            { label: "Profit Analysis", href: "/admin/finance/profit-analysis" },
+            { label: "Finance Reports", href: "/admin/finance/reports" },
+        ]
+    },
     { label: "Dashboard", href: "/admin/dashboard", icon: BarChart3 },
     { label: "Report", href: "/admin/reports", icon: FileText },
 ];

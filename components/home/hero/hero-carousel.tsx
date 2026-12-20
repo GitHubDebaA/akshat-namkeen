@@ -75,7 +75,7 @@ export default function HeroCarousel({
                         return (
                             <CarouselItem
                                 key={banner.id}
-                                className="relative h-[220px] w-full basis-full pl-0 sm:h-[300px] md:h-[380px] lg:h-[460px] xl:h-[500px]"
+                                className="relative h-[110px] w-full basis-full pl-0 sm:h-[150px] md:h-[190px] lg:h-[230px] xl:h-[250px]"
                             >
                                 <Link
                                     href={banner.href || "/products"}
@@ -117,25 +117,25 @@ export default function HeroCarousel({
 
                                     {/* Overlay Copy & CTA */}
                                     {hasOverlayCopy && (
-                                        <div className="relative z-10 flex h-full w-full max-w-xl flex-col justify-center px-5 py-6 sm:px-10 md:px-14 lg:px-16">
+                                        <div className="relative z-10 flex h-full w-full max-w-xl flex-col justify-center px-4 py-2 sm:px-8 md:px-12 lg:px-16">
                                             {banner.badge && (
-                                                <span className="mb-2 inline-flex w-fit rounded bg-project_primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white sm:text-xs">
+                                                <span className="mb-1 inline-flex w-fit rounded bg-project_primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white sm:text-[10px]">
                                                     {banner.badge}
                                                 </span>
                                             )}
 
-                                            <h1 className="line-clamp-2 text-lg font-black leading-tight text-white drop-shadow-sm sm:text-2xl md:text-3xl lg:text-4xl">
+                                            <h1 className="line-clamp-1 text-sm font-black leading-tight text-white drop-shadow-sm sm:line-clamp-2 sm:text-lg md:text-2xl lg:text-3xl">
                                                 {banner.title}
                                             </h1>
 
                                             {banner.subtitle && (
-                                                <p className="mt-1.5 line-clamp-2 text-xs text-white/90 sm:mt-2.5 sm:text-sm md:text-base">
+                                                <p className="mt-0.5 hidden line-clamp-1 text-xs text-white/90 sm:block md:text-sm">
                                                     {banner.subtitle}
                                                 </p>
                                             )}
 
                                             {banner.ctaLabel && (
-                                                <span className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-obsidian shadow-sm transition-transform group-hover:translate-x-0.5 sm:mt-5 sm:px-6 sm:py-2.5 sm:text-xs">
+                                                <span className="mt-1.5 inline-flex w-fit items-center gap-1.5 rounded-md bg-white px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-obsidian transition-colors group-hover:bg-ivory sm:mt-2.5 sm:px-5 sm:py-2 sm:text-xs">
                                                     {banner.ctaLabel}
                                                     <ArrowRight className="size-3.5" />
                                                 </span>
@@ -180,8 +180,8 @@ export default function HeroCarousel({
                                     aria-label={`Go to slide ${index + 1}`}
                                     onClick={() => api?.scrollTo(index)}
                                     className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${isActive
-                                            ? "w-6 bg-white"
-                                            : "w-1.5 bg-white/55 hover:bg-white/85"
+                                        ? "w-6 bg-white"
+                                        : "w-1.5 bg-white/55 hover:bg-white/85"
                                         }`}
                                 />
                             );

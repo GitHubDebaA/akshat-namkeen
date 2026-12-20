@@ -1,78 +1,70 @@
 "use client";
 
-import Link from "next/link";
-import Container from "./Container";
-import AccountOptions from "./AccountOptions";
-import { Search, ShoppingBag, Bell, User } from "lucide-react";
-
-import { useState, useRef, useEffect } from "react";
-import { useSession } from "next-auth/react"
+import { useSyncExternalStore } from "react";
+import { ShoppingBag, User } from "lucide-react";
+import { useSession } from "next-auth/react";
 
 import { useCart } from "@/store/cart";
 import { useAccountOptions } from "@/store/account/options/option";
 
+const emptySubscribe = () => () => { };
+function useIsClient() {
+    return useSyncExternalStore(
+        emptySubscribe,
+        () => true,
+        () => false
+    );
+}
+
 export default function HeaderActions() {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const menuRef = useRef<HTMLDivElement>(null);
+    const isClient = useIsClient();
     const { data: session } = useSession();
-    
-    const { openCart } = useCart();
+
+    const { openCart, itemCount } = useCart();
     const { openAccountOptions } = useAccountOptions();
 
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-                setIsMenuOpen(false)
-            }
-        }
-
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
-
-    const toggleMenu = () => {
-        setIsMenuOpen(prev => !prev);
-    }
-
-    const HandleOpenCart = () => {
-        openCart();
-    }
+    const count = isClient ? itemCount() : 0;
+    const userName = session?.user?.name?.trim();
+    const firstName = userName ? userName.split(/\s+/)[0] : null;
 
     return (
-        <Container className="flex items-center justify-end gap-6 w-full">
-            {/* <div className="relative group">
-                <Link href="/search" className="transition-transform duration-100 active:scale-90">
-                    <Search className="w-5 h-5 text-project_primary hover:text-project_primary-foreground hover:scale-110 hoverEffect transition-transform duration-100 active:scale-90" />
-                </Link>
-                <span className="whitespace-nowrap absolute -bottom-8 left-1/2 -translate-x-1/2 translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 text-xs px-2 py-1 rounded-md bg-black text-white">
-                    Search
+        <div className="flex shrink-0 items-center gap-4 sm:gap-6">
+            {/* Minimal Editorial Bag Trigger with Inline Badge */}
+            <button
+                type="button"
+                onClick={openCart}
+                aria-label={`Open bag (${count} ${count === 1 ? "item" : "items"})`}
+                className="group inline-flex cursor-pointer items-center gap-2 py-2 text-obsidian transition-colors hover:text-project_primary active:scale-95"
+            >
+                <ShoppingBag className="size-[18px] stroke-[1.75]" />
+                <span className="hidden text-xs font-semibold uppercase tracking-[0.14em] sm:inline">
+                    Bag
                 </span>
-            </div> */}
+                {count > 0 && (
+                    <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-obsidian px-1.5 text-[10px] font-bold leading-none tabular-nums text-ivory transition-colors group-hover:bg-project_primary">
+                        {count > 99 ? "99+" : count}
+                    </span>
+                )}
+            </button>
 
-            <div className="relative group">
-                <div className="cursor-pointer transition-transform duration-100 relative" onClick={HandleOpenCart}>
-                    <ShoppingBag className="w-5 h-5 text-project_primary hover:text-project_primary-foreground hover:scale-110 hoverEffect transition-transform duration-100 active:scale-90" />
-                </div>
-                <span className="whitespace-nowrap absolute -bottom-8 left-1/2 -translate-x-1/2 translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 text-xs px-2 py-1 rounded-md bg-black text-white">
-                    Cart
+            {/* Subtle Vertical Divider */}
+            <span
+                aria-hidden="true"
+                className="hidden h-4 w-px bg-obsidian/15 sm:block"
+            />
+
+            {/* Clean Account Trigger */}
+            <button
+                type="button"
+                onClick={openAccountOptions}
+                aria-label={firstName ? `Account: ${firstName}` : "Sign in or account"}
+                className="group inline-flex cursor-pointer items-center gap-2 py-2 text-obsidian transition-colors hover:text-project_primary active:scale-95"
+            >
+                <User className="size-[18px] stroke-[1.75]" />
+                <span className="hidden max-w-[96px] truncate text-xs font-semibold uppercase tracking-[0.14em] sm:inline">
+                    {firstName ?? "Sign In"}
                 </span>
-            </div>
-            {/* <div className="relative group">
-                <Link href="/notifications" className="transition-transform duration-100">
-                    <Bell className="w-5 h-5 text-project_primary hover:text-project_primary-foreground hover:scale-110 hoverEffect transition-transform duration-100 active:scale-90" />
-                </Link>
-                <span className="whitespace-nowrap absolute -bottom-8 left-1/2 -translate-x-1/2 translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 text-xs px-2 py-1 rounded-md bg-black text-white">
-                    Notifications
-                </span>
-            </div> */}
-            <div className="relative group">
-                <div className="cursor-pointer transition-transform duration-100 relative" onClick={openAccountOptions}>
-                    <User className="w-5 h-5 text-project_primary hover:text-project_primary-foreground hover:scale-110 hoverEffect transition-transform duration-100 active:scale-90" />
-                </div>
-                <span className="whitespace-nowrap absolute -bottom-8 left-1/2 -translate-x-1/2 translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 text-xs px-2 py-1 rounded-md bg-black text-white">
-                    Your Account
-                </span>
-            </div>
-        </Container>
+            </button>
+        </div>
     );
 }

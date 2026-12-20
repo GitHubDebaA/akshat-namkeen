@@ -11,18 +11,29 @@ export const metadata: Metadata = {
     description: "Shop Akshat Namkeen snacks online. Explore our range of traditional Indian namkeen, mixtures, bhujia and savory snacks.",
 };
 
-export default function RootLayout({ children, }: Readonly<{ children: React.ReactNode; }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <div className="flex min-h-screen flex-col">
-            <div className="print:hidden"><Header /></div>
+        <div className="flex h-dvh flex-col overflow-hidden">
+            {/* Fixed top header — takes its natural height */}
+            <div className="shrink-0 print:hidden">
+                <Header />
+            </div>
+
+            {/* Global drawers / overlays */}
             <Cart />
             <Account />
             <AddressOptions />
             <Toaster />
-            <main className="flex-1">
-                {children}
-            </main>
-            <div className="print:hidden"><Footer /></div>
+
+            {/* Only this region scrolls */}
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+                <main className="flex-1">
+                    {children}
+                </main>
+                <div className="shrink-0 print:hidden">
+                    <Footer />
+                </div>
+            </div>
         </div>
     );
 }
